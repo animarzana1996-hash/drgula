@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Dr. GULA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordo: '#6E0D14',
+            crema: '#FFF8E7',
+            rojo: '#C8102E',
+            carbon: '#1A1A1A',
+          },
+          fontFamily: {
+            display: ['Anton', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-carbon text-crema font-sans min-h-screen">
+  <header class="bg-bordo border-b border-crema/15 px-4 py-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img src="imagenes/logo.png" onerror="this.src='https://placehold.co/80x80/6E0D14/FFF8E7?text=DG'" alt="Dr. GULA" class="w-11 h-11 rounded-full object-cover bg-crema" />
+        <div>
+          <h1 class="font-display text-2xl tracking-wide leading-none">PANEL ADMIN · DR. GULA</h1>
+          <p class="text-xs text-crema/75">Acceso directo sin contraseña</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" onclick="exportMenuJson()" class="bg-crema text-bordo font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
+          Descargar menu.json
+        </button>
+        <label class="bg-[#121212] border border-crema/25 text-crema font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
+          Importar JSON
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+        <a href="index.html" class="bg-rojo text-crema font-bold text-sm px-4 py-2 rounded-xl">
+          Volver al menú
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4 grid lg:grid-cols-3 gap-6">
+    <!-- Formulario -->
+    <form id="productForm" class="bg-[#121212] border border-crema/15 rounded-2xl p-5 space-y-4 h-fit">
+      <h2 id="formTitle" class="font-display text-2xl text-crema">Cargar producto</h2>
+      <input type="hidden" id="prodId" />
+
+      <div>
+        <label class="block text-xs uppercase text-crema/70 mb-1">Nombre</label>
+        <input id="prodName" type="text" required placeholder="Ej: Doble Gula Bacon" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs uppercase text-crema/70 mb-1">Categoría</label>
+          <select id="prodCategory" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm">
+            <option>Clásicas</option>
+            <option>Dobles</option>
+            <option>Especiales del Doc</option>
+            <option>Papas</option>
+            <option>Bebidas</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-crema/70 mb-1">Precio (ARS)</label>
+          <input id="prodPrice" type="number" min="0" required placeholder="9500" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase text-crema/70 mb-1">Descripción</label>
+        <textarea id="prodDesc" rows="2" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" placeholder="Ingredientes y detalles..."></textarea>
+      </div>
+
+      <div>
+        <label class="block text-xs uppercase text-crema/70 mb-1">Ruta de imagen (por defecto logo)</label>
+        <input id="prodImage" type="text" value="imagenes/logo.png" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+      </div>
+
+      <label class="flex items-center gap-2 text-sm cursor-pointer">
+        <input id="prodAvailable" type="checkbox" checked class="accent-rojo" />
+        Disponible en carta
+      </label>
+
+      <div class="flex gap-2">
+        <button type="submit" class="flex-1 bg-rojo hover:bg-red-700 text-crema font-bold py-2.5 rounded-xl cursor-pointer">
+          Guardar
+        </button>
+        <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold cursor-pointer">
+          Limpiar
+        </button>
+      </div>
+    </form>
+
+    <!-- Listado -->
+    <div class="lg:col-span-2 bg-[#121212] border border-crema/15 rounded-2xl p-5 overflow-x-auto">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <h2 class="font-display text-2xl text-crema">Productos cargados</h2>
+        <button type="button" onclick="restoreDefault()" class="text-xs underline text-crema/75 hover:text-white cursor-pointer">
+          Restaurar base
+        </button>
+      </div>
+
+      <table class="w-full text-sm text-left">
+        <thead class="text-xs uppercase text-crema/60 border-b border-crema/15">
+          <tr>
+            <th class="py-2 pr-3">Producto</th>
+            <th class="py-2 pr-3">Categoría</th>
+            <th class="py-2 pr-3">Precio</th>
+            <th class="py-2 pr-3">Estado</th>
+            <th class="py-2 text-right">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="adminTableBody" class="divide-y divide-crema/10"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'drgula_menu_v1';
+    const DEFAULT_MENU = [
+      { id: 1, name: 'Gula Clásica', category: 'Clásicas', price: 8500, description: 'Medallón smash, cheddar, cebolla, pepinillos y salsa del Doc.', available: true, image: 'imagenes/logo.png' },
+      { id: 2, name: 'Doble Inyección', category: 'Dobles', price: 11200, description: 'Doble medallón, doble cheddar, bacon crocante y salsa especial.', available: true, image: 'imagenes/logo.png' },
+      { id: 3, name: 'Dr. Gula Especial', category: 'Especiales del Doc', price: 12500, description: 'Doble smash, provoleta fundida, cebolla caramelizada y alioli.', available: true, image: 'imagenes/logo.png' },
+      { id: 4, name: 'Papas Diagnóstico', category: 'Papas', price: 5400, description: 'Papas crocantes con cheddar líquido y verdeo.', available: true, image: 'imagenes/logo.png' },
+      { id: 5, name: 'Gaseosa Lata', category: 'Bebidas', price: 2200, description: 'Línea Coca-Cola 354 ml bien fría.', available: true, image: 'imagenes/logo.png' }
+    ];
+
+    let items = [];
+
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : null;
+        items = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_MENU];
+      } catch (_) {
+        items = [...DEFAULT_MENU];
+      }
+      renderTable();
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('adminTableBody');
+      tbody.innerHTML = items.map(item => `
+        <tr>
+          <td class="py-3 pr-3 font-semibold">${item.name}</td>
+          <td class="py-3 pr-3 text-crema/75">${item.category}</td>
+          <td class="py-3 pr-3">$${Number(item.price || 0).toLocaleString('es-AR')}</td>
+          <td class="py-3 pr-3">
+            <button type="button" onclick="toggleAvailable(${item.id})" class="px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer ${
+              item.available !== false ? 'bg-emerald-700 text-white' : 'bg-white/15 text-crema/70'
+            }">
+              ${item.available !== false ? 'Disponible' : 'Agotado'}
+            </button>
+          </td>
+          <td class="py-3 text-right space-x-2 whitespace-nowrap">
+            <button type="button" onclick="editItem(${item.id})" class="text-crema underline text-xs cursor-pointer">Editar</button>
+            <button type="button" onclick="deleteItem(${item.id})" class="text-red-400 underline text-xs cursor-pointer">Borrar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('productForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const idVal = document.getElementById('prodId').value;
+      const payload = {
+        id: idVal ? Number(idVal) : Date.now(),
+        name: document.getElementById('prodName').value.trim(),
+        category: document.getElementById('prodCategory').value,
+        price: Number(document.getElementById('prodPrice').value || 0),
+        description: document.getElementById('prodDesc').value.trim(),
+        image: document.getElementById('prodImage').value.trim() || 'imagenes/logo.png',
+        available: document.getElementById('prodAvailable').checked
+      };
+      if (idVal) {
+        items = items.map(i => i.id === payload.id ? payload : i);
+      } else {
+        items.push(payload);
+      }
+      saveItems();
+      resetForm();
+    });
+
+    function editItem(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('formTitle').textContent = 'Editar producto';
+      document.getElementById('prodId').value = item.id;
+      document.getElementById('prodName').value = item.name;
+      document.getElementById('prodCategory').value = item.category;
+      document.getElementById('prodPrice').value = item.price;
+      document.getElementById('prodDesc').value = item.description || '';
+      document.getElementById('prodImage').value = item.image || 'imagenes/logo.png';
+      document.getElementById('prodAvailable').checked = item.available !== false;
+    }
+
+    function toggleAvailable(id) {
+      items = items.map(i => i.id === id ? { ...i, available: i.available === false ? true : false } : i);
+      saveItems();
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      saveItems();
+    }
+
+    function resetForm() {
+      document.getElementById('formTitle').textContent = 'Cargar producto';
+      document.getElementById('productForm').reset();
+      document.getElementById('prodId').value = '';
+      document.getElementById('prodImage').value = 'imagenes/logo.png';
+      document.getElementById('prodAvailable').checked = true;
+    }
+
+    function restoreDefault() {
+      items = [...DEFAULT_MENU];
+      saveItems();
+    }
+
+    function exportMenuJson() {
+      const blob = new Blob([JSON.stringify(items, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'menu.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('importJsonInput').addEventListener('change', async e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (Array.isArray(parsed)) {
+          items = parsed;
+          saveItems();
+        }
+      } catch (_) {}
+      e.target.value = '';
+    });
+
+    loadItems();
+  </script>
+</body>
+</html>
