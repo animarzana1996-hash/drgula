@@ -46,12 +46,18 @@
         }
         .hero-banner-img {
             width: 100%;
-            height: calc(100svh - 12rem);
-            min-height: 360px;
-            max-height: 820px;
-            object-fit: cover;
-            object-position: center 45%;
+            height: auto;
+            object-fit: contain;
             display: block;
+        }
+        @media (min-width: 768px) {
+            .hero-banner-img {
+                height: calc(100svh - 12rem);
+                min-height: 360px;
+                max-height: 820px;
+                object-fit: cover;
+                object-position: center 45%;
+            }
         }
         .gula-logo-frame {
             background-color: #6E0D14;
@@ -144,25 +150,25 @@
         </div>
 
         <div class="bg-gula-charcoal/95 border-t border-gula-cream/15 pt-2 sm:pt-3">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                <div class="flex flex-wrap items-center gap-3.5">
-                    <div class="gula-logo-frame w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-gula-accent shrink-0 shadow-md">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+                <div class="flex items-center gap-2.5 sm:gap-3.5 w-full lg:w-auto">
+                    <div class="gula-logo-frame w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-gula-accent shrink-0 shadow-md">
                         <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
                     </div>
-                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                        <a href="#menu" class="inline-flex items-center justify-center gap-2 bg-gula-cream hover:bg-white text-gula-dark font-display text-lg sm:text-xl tracking-wider px-6 py-2.5 rounded-2xl shadow-lg transition-colors whitespace-nowrap">
+                    <div class="flex flex-1 sm:flex-initial items-center gap-2 sm:gap-3">
+                        <a href="#menu" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gula-cream hover:bg-white text-gula-dark font-display text-base sm:text-xl tracking-wider px-4 sm:px-6 py-2.5 rounded-2xl shadow-lg transition-colors whitespace-nowrap">
                             <i class="fa-solid fa-burger"></i> VER MENÚ
                         </a>
-                        <a href="#ubicacion" class="inline-flex items-center justify-center gap-2 bg-gula-accent hover:bg-red-600 text-white font-display text-lg sm:text-xl tracking-wider px-6 py-2.5 rounded-2xl shadow-lg border border-gula-cream/25 transition-colors whitespace-nowrap">
+                        <a href="#ubicacion" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gula-accent hover:bg-red-600 text-white font-display text-base sm:text-xl tracking-wider px-4 sm:px-6 py-2.5 rounded-2xl shadow-lg border border-gula-cream/25 transition-colors whitespace-nowrap">
                             <i class="fa-solid fa-location-dot"></i> SUCURSALES
                         </a>
                     </div>
                 </div>
-                <div class="flex flex-wrap items-center gap-3">
-                    <a href="https://www.instagram.com/drgula_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gula-dark hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
+                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <a href="https://www.instagram.com/drgula_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gula-dark hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
                         <i class="fa-brands fa-instagram text-base text-yellow-300"></i> @drgula_ar
                     </a>
-                    <a href="https://www.tiktok.com/@drgula_ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gula-dark hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
+                    <a href="https://www.tiktok.com/@drgula_ar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gula-dark hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
                         <i class="fa-brands fa-tiktok text-base text-yellow-300"></i> TikTok @drgula_ar
                     </a>
                 </div>
@@ -457,13 +463,11 @@
         }
 
         window.addEventListener("DOMContentLoaded", async () => {
-            renderTabs();
             await loadMenuData();
+            renderTabs();
             renderMenu();
             renderCombos();
             updateCartUI();
-            const suc = new URLSearchParams(window.location.search).get("sucursal");
-            if (suc && BRANCHES[suc]) document.getElementById("branch-select").value = suc;
             updateBranchUI();
         });
     </script>
