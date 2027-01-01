@@ -1,0 +1,155 @@
+[
+  {
+    "id": "bebida-gaseosa-500",
+    "name": "Gaseosa 500ml",
+    "category": "Bebidas",
+    "price": 2700,
+    "badge": "Fría",
+    "desc": "Botella 500ml.",
+    "available": true,
+    "img": "imagenes/logo.png",
+    "variants": [
+      {
+        "label": "Coca-Cola",
+        "price": 2700,
+        "img": "imagenes/gaseosa1.png"
+      },
+      {
+        "label": "Sprite",
+        "price": 2700,
+        "img": "imagenes/gaseosa3.png"
+      },
+      {
+        "label": "Fanta",
+        "price": 2700,
+        "img": "imagenes/gaseosa2.png"
+      }
+    ]
+  },
+  {
+    "id": "1798723016022",
+    "name": "Cheeseburger",
+    "category": "Clásicas",
+    "price": 16500,
+    "desc": "Pan Brioche, medallón de carne, cheddar,\nmayonesa, ketchup y cebolla picada",
+    "badge": "Disponible",
+    "img": "imagenes/logo.png",
+    "available": true,
+    "variants": [
+      {
+        "label": "Triple",
+        "price": 16500,
+        "img": "imagenes/01.png"
+      },
+      {
+        "label": "Doble",
+        "price": 14500,
+        "img": "imagenes/02.png"
+      },
+      {
+        "label": "Simple",
+        "price": 11500,
+        "img": "imagenes/logo.png"
+      }
+    ]
+  },
+  {
+    "id": "1798832033531",
+    "name": "Americana",
+    "category": "Clásicas",
+    "price": 16500,
+    "desc": "Pan Brioche, medallón de carne, cheddar,\nmayonesa, ketchup y cebolla morada\npicada, tomate, lechuga y huevo.",
+    "badge": "Disponible",
+    "img": "imagenes/logo.png",
+    "available": true,
+    "variants": [
+      {
+        "label": "Triple",
+        "price": 16500,
+        "img": "imagenes/americana03.png"
+      },
+      {
+        "label": "Doble",
+        "price": 14500,
+        "img": "imagenes/americana02.png"
+      },
+      {
+        "label": "Simple",
+        "price": 11500,
+        "img": "imagenes/americana01.png"
+      }
+    ]
+  },
+  {
+    "id": "1798833007004",
+    "name": "Papas Guleras",
+    "category": "Papas",
+    "price": 12000,
+    "desc": "Papas fritas, cheddar, panceta y verdeo",
+    "badge": "Disponible",
+    "img": "imagenes/papas02.png",
+    "available": true
+  },
+  {
+    "id": "1798833055584",
+    "name": "Papas Clásicas",
+    "category": "Papas",
+    "price": 7000,
+    "desc": "Papas Fritas, porcion (bandeja) grande",
+    "badge": "Disponible",
+    "img": "imagenes/papas03.png",
+    "available": true
+  },
+  {
+    "id": "1798833104912",
+    "name": "Papas Chicas",
+    "category": "Papas",
+    "price": 3500,
+    "desc": "Papas Fritas, en cajita de papas (igual a la\nque acompaña las burgers)",
+    "badge": "Disponible",
+    "img": "imagenes/papas01.png",
+    "available": true
+  },
+  {
+    "id": "1798833211176",
+    "name": "Aros de Cebolla",
+    "category": "Clásicas",
+    "price": 4500,
+    "desc": "Aros de Cebolla (x6) más un dip de\nbarbacoa",
+    "badge": "Disponible",
+    "img": "imagenes/aros01.png",
+    "available": true
+  },
+  {
+    "id": "1798833265264",
+    "name": "Nuggets",
+    "category": "Clásicas",
+    "price": 4500,
+    "desc": "Nuggets de pollo (x6) más un dip de\nbarbacoa.",
+    "badge": "Disponible",
+    "img": "imagenes/pollo.png",
+    "available": true
+  },
+  {
+    "id": "1798841316786",
+    "name": "Laton Cerveza 710cc",
+    "category": "Bebidas",
+    "price": 5000,
+    "desc": "",
+    "badge": "Fría",
+    "img": "imagenes/logo.png",
+    "available": true,
+    "variants": [
+      {
+        "label": "Quilmes",
+        "price": 5000,
+        "img": "imagenes/cerveza1.png"
+      },
+      {
+        "label": "Schneider",
+        "price": 5000,
+        "img": "imagenes/cerveza2.png"
+      }
+    ]
+  }
+]
