@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Digital | Dr. GULA</title>
+    <link rel="icon" type="image/png" href="imagenes/logo.png">
+    <link rel="apple-touch-icon" href="imagenes/logo.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gula: {
+                            dark: '#6E0D14',
+                            medium: '#8C111B',
+                            accent: '#C8102E',
+                            cream: '#FFF8E7',
+                            creamDark: '#F2E8D0',
+                            charcoal: '#1A1A1A',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .bg-gula-pattern {
+            background-color: #6E0D14;
+            background-image: radial-gradient(rgba(255, 248, 231, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .menu-watermark {
+            position: relative;
+        }
+        .menu-watermark::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: url("imagenes/logo.png") center 56% / 260px no-repeat;
+            opacity: 0.09;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .menu-watermark::before {
+                background-size: 460px;
+            }
+        }
+        .menu-watermark > * {
+            position: relative;
+            z-index: 1;
+        }
+        .gula-logo-frame {
+            background-color: #6E0D14;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .gula-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transform: translate(-5%, -2%) scale(1.38);
+            transform-origin: center;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script>
+        function handleGulaLogoError(img) {
+            const fallbacks = (img.dataset.fallbacks || '').split(',').map(s => s.trim()).filter(Boolean);
+            const step = Number(img.dataset.fallbackStep || '0');
+            if (step < fallbacks.length) {
+                img.dataset.fallbackStep = String(step + 1);
+                img.src = fallbacks[step];
+            } else if (!img.dataset.fallbackDone) {
+                img.dataset.fallbackDone = '1';
+                img.src = 'https://placehold.co/450x450/6E0D14/FFF8E7?text=DR.+GULA';
+            }
+        }
+    </script>
+</head>
+<body class="bg-gula-cream menu-watermark text-gula-charcoal font-sans antialiased overflow-x-hidden">
+    <header class="sticky top-0 z-40 bg-gula-dark/95 backdrop-blur-md border-b-4 border-gula-accent shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between gap-4 h-20">
+                <a href="index.html" class="flex items-center gap-3 shrink-0 group">
+                    <div class="gula-logo-frame w-14 h-14 rounded-full border-2 border-gula-cream shadow-md">
+                        <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                    </div>
+                    <div class="leading-none">
+                        <span class="font-display text-2xl sm:text-3xl tracking-wider text-gula-cream block whitespace-nowrap">DR. GULA</span>
+                        <span class="text-[10px] sm:text-xs font-bold tracking-widest text-gula-cream/85 uppercase whitespace-nowrap">Menú Digital</span>
+                    </div>
+                </a>
+                <nav class="hidden md:flex items-center gap-8 font-bold text-sm uppercase tracking-wider text-gula-cream">
+                    <a href="index.html" class="hover:text-gula-cream/75 transition-colors whitespace-nowrap">Inicio</a>
+                    <a href="#carta" class="hover:text-gula-cream/75 transition-colors whitespace-nowrap">Carta</a>
+                    <a href="#promos" class="hover:text-gula-cream/75 transition-colors whitespace-nowrap">Promos</a>
+                    <a href="index.html#ubicacion" class="hover:text-gula-cream/75 transition-colors whitespace-nowrap">Sucursales</a>
+                </nav>
+                <div class="flex items-center gap-2.5 shrink-0">
+                    <a href="index.html" class="hidden sm:inline-flex items-center gap-1.5 bg-gula-cream/10 hover:bg-gula-cream text-gula-cream hover:text-gula-dark border border-gula-cream/25 px-3.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-arrow-left"></i> Web
+                    </a>
+                    <button type="button" onclick="toggleCart()" id="cart-btn" class="relative flex items-center gap-2 bg-gula-accent hover:bg-red-600 text-white px-4 py-2.5 rounded-full font-bold text-sm shadow-lg transition-all active:scale-95 border-2 border-gula-cream/20 whitespace-nowrap">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="hidden sm:inline">Pedido</span>
+                        <span id="cart-badge" class="bg-gula-cream text-gula-dark text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-gula-pattern text-gula-cream border-b-4 border-gula-accent py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5">
+            <div class="flex justify-center">
+                <div class="gula-logo-frame w-36 h-36 sm:w-44 sm:h-44 rounded-full border-4 border-gula-cream shadow-2xl">
+                    <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Emblema oficial Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                </div>
+            </div>
+            <span class="inline-flex items-center gap-2 bg-gula-cream text-gula-dark text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow">
+                <i class="fa-solid fa-utensils"></i> Carta Oficial
+            </span>
+            <h1 class="font-display text-4xl sm:text-6xl uppercase tracking-wide leading-none text-yellow-300">
+                MENÚ DIGITAL DR. GULA
+            </h1>
+        </div>
+    </section>
+
+    <main id="carta" class="py-12 lg:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-3 overflow-x-auto no-scrollbar pb-4 mb-8" id="category-tabs"></div>
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+    </main>
+
+    <section id="promos" class="bg-gula-charcoal text-gula-cream py-14 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="gula-logo-frame w-16 h-16 rounded-full border-2 border-gula-cream shrink-0 shadow-lg">
+                    <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-gula-cream/75">Para compartir</span>
+                    <h2 class="font-display text-4xl sm:text-5xl uppercase tracking-wide text-gula-cream leading-none">PROMOS &amp; BALDE GULERO</h2>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8" id="combos-grid"></div>
+        </div>
+    </section>
+
+    <footer class="bg-gula-dark text-gula-cream border-t-4 border-gula-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="gula-logo-frame w-16 h-16 rounded-full border-2 border-gula-cream shadow-lg">
+                    <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                </div>
+                <div>
+                    <div class="font-display text-2xl tracking-wider leading-none">DR. GULA</div>
+                    <div class="text-xs text-gula-cream/75">La Cura para tu Hambre • Mendoza</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="index.html" class="bg-gula-cream/10 hover:bg-gula-cream text-gula-cream hover:text-gula-dark border border-gula-cream/25 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors">
+                    Volver al inicio
+                </a>
+                <a href="admin.html" class="bg-gula-cream/10 hover:bg-gula-cream text-yellow-300 hover:text-gula-dark border border-gula-cream/25 px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors">
+                    Admin
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 bg-black/60 z-50 hidden"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-gula-cream z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="bg-gula-dark text-gula-cream p-5 flex items-center justify-between border-b-4 border-gula-accent">
+            <div class="flex items-center gap-3">
+                <div class="gula-logo-frame w-11 h-11 rounded-full border-2 border-gula-cream">
+                    <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                </div>
+                <h2 class="font-display text-2xl uppercase">TU PEDIDO</h2>
+            </div>
+            <button type="button" onclick="toggleCart()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+        <div class="bg-white border-t p-5 space-y-3">
+            <select id="branch-select" onchange="updateBranchUI()" class="w-full px-3 py-2.5 rounded-xl border text-sm font-semibold">
+                <option value="rodeo">Rodeo del Medio (Maipú) — Rufino Ortega y Ruta 50</option>
+                <option value="san-roque">San Roque (Maipú) — Marcos Flores y 5 de Abril</option>
+                <option value="san-martin">San Martín — Pueyrredón y Rivadavia</option>
+            </select>
+            <input type="text" id="customer-name" placeholder="Tu nombre" class="w-full px-3 py-2 rounded-xl border text-sm">
+            <input type="text" id="customer-address" placeholder="Dirección de entrega" class="w-full px-3 py-2 rounded-xl border text-sm">
+            <div class="flex justify-between font-extrabold text-gula-dark"><span>TOTAL</span><span id="cart-total">$0</span></div>
+            <button type="button" id="cart-submit-btn" onclick="sendOrder()" class="w-full bg-[#25D366] text-white font-display text-xl py-3 rounded-2xl">CONFIRMAR POR WHATSAPP</button>
+        </div>
+    </aside>
+
+    <script>
+        const STORAGE_KEY = "drgula_menu_v1";
+        const DELETED_KEY = "drgula_menu_deleted_v1";
+        const categories = ["Todas", "Clásicas", "Dobles", "Especiales del Doc", "Papas", "Adiciones", "Bebidas"];
+        const BRANCHES = {
+            "rodeo": { name: "Rodeo del Medio (Maipú)", contactUrl: "https://tr.ee/8dK9mI4eJz" },
+            "san-roque": { name: "San Roque (Maipú)", contactUrl: "https://tr.ee/nUxE3LDcKq" },
+            "san-martin": { name: "San Martín", contactUrl: "https://tr.ee/5z_gdfcwDX" }
+        };
+        const defaultMenuItems = [];
+        const combosItems = [];
+
+        let menuItems = [], activeCategory = "Todas", cart = [];
+        const selectedVariant = {};
+        const formatARS = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
+
+        function normalizeItem(item) {
+            const baseImg = item.img ?? item.image ?? "imagenes/logo.png";
+            const variants = Array.isArray(item.variants)
+                ? item.variants.map(v => ({ ...v, img: v.img ?? v.image ?? baseImg }))
+                : undefined;
+
+            return {
+                ...item,
+                desc: item.desc ?? item.description ?? "",
+                img: baseImg,
+                badge: item.badge || (item.available === false ? "Agotado" : "Disponible"),
+                variants
+            };
+        }
+
+        function getActiveVariant(item) {
+            if (!Array.isArray(item.variants) || !item.variants.length) return null;
+            const chosenLabel = selectedVariant[String(item.id)];
+            return item.variants.find(v => v.label === chosenLabel) || item.variants[0];
+        }
+
+        function selectVariant(itemId, label) {
+            selectedVariant[String(itemId)] = label;
+            renderMenu();
+        }
+
+        async function loadMenuData() {
+            let base = defaultMenuItems.map(i => normalizeItem(i));
+            try {
+                const res = await fetch("./menu.json", { cache: "no-store" });
+                if (res.ok) {
+                    const data = await res.json();
+                    const list = Array.isArray(data) ? data : data.items;
+                    if (Array.isArray(list) && list.length) base = list.map(normalizeItem);
+                }
+            } catch (_) {}
+
+            let deletedIds = [];
+            try {
+                const rawDel = localStorage.getItem(DELETED_KEY);
+                if (rawDel) deletedIds = JSON.parse(rawDel).map(String);
+            } catch (_) {}
+
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const local = JSON.parse(raw);
+                    if (Array.isArray(local) && local.length) {
+                        const map = new Map(base.map(i => [String(i.id), i]));
+                        local.forEach(rawItem => {
+                            const item = normalizeItem(rawItem);
+                            map.set(String(item.id), { ...map.get(String(item.id)), ...item });
+                        });
+                        base = Array.from(map.values());
+                    }
+                }
+            } catch (_) {}
+
+            menuItems = base.filter(i => !deletedIds.includes(String(i.id)));
+        }
+
+        function renderTabs() {
+            document.getElementById("category-tabs").innerHTML = categories.map(cat => `
+                <button type="button" onclick="setCategory('${cat}')" class="whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-bold uppercase border-2 ${cat === activeCategory ? 'bg-gula-dark text-gula-cream border-gula-dark' : 'bg-white text-gula-charcoal border-gula-dark/15'}">${cat}</button>
+            `).join("");
+        }
+
+        function setCategory(cat) { activeCategory = cat; renderTabs(); renderMenu(); }
+
+        function renderMenu() {
+            const list = activeCategory === "Todas" ? menuItems : menuItems.filter(i => i.category === activeCategory);
+
+            if (!list.length) {
+                document.getElementById("menu-grid").innerHTML = `
+                    <div class="col-span-full bg-white rounded-3xl border border-gula-dark/10 p-10 text-center text-gray-600">
+                        No hay productos para mostrar en este filtro.
+                    </div>
+                `;
+                return;
+            }
+
+            document.getElementById("menu-grid").innerHTML = list.map(item => {
+                const variant = getActiveVariant(item);
+                const price = variant ? Number(variant.price) : Number(item.price || 0);
+                const img = (variant && variant.img) || item.img || "imagenes/logo.png";
+                const variantsHtml = Array.isArray(item.variants) && item.variants.length
+                    ? `<div class="flex flex-wrap gap-1.5 mt-2">
+                        ${item.variants.map(v => {
+                            const active = variant && variant.label === v.label;
+                            return `<button type="button" onclick="selectVariant('${item.id}','${v.label}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${active ? 'bg-gula-dark text-gula-cream border-gula-dark' : 'bg-gula-cream text-gula-charcoal border-gula-dark/20'}">${v.label}</button>`;
+                        }).join("")}
+                       </div>`
+                    : "";
+
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-md border border-gula-dark/10 flex flex-col">
+                        <div class="relative h-44 bg-gula-dark">
+                            <img src="${img}" alt="${item.name}" class="w-full h-full object-cover ${item.available === false ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/600x400/6E0D14/FFF8E7?text=Dr.GULA'">
+                            <span class="absolute top-3 left-3 ${item.available === false ? 'bg-gula-charcoal' : 'bg-emerald-600'} text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">${item.available === false ? 'Agotado' : (item.badge || 'Disponible')}</span>
+                            <div class="gula-logo-frame absolute top-3 right-3 w-9 h-9 rounded-full border-2 border-gula-cream shadow-md">
+                                <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                            </div>
+                            <span class="absolute bottom-3 right-3 bg-gula-dark text-gula-cream font-display text-lg px-2.5 py-1 rounded-xl">${formatARS(price)}</span>
+                        </div>
+                        <div class="p-4 flex-1 flex flex-col">
+                            <div class="flex items-center gap-2">
+                                <div class="gula-logo-frame w-8 h-8 rounded-full border border-gula-dark/30 shrink-0">
+                                    <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                                </div>
+                                <h3 class="font-display text-xl uppercase leading-tight">${item.name}</h3>
+                            </div>
+                            <p class="text-xs sm:text-sm text-gray-600 my-2 flex-1">${item.desc || ''}</p>
+                            ${variantsHtml}
+                            <button type="button" ${item.available === false ? 'disabled' : ''} onclick="addToCart('${item.id}','menu')" class="mt-3 w-full ${item.available === false ? 'bg-gray-300 text-gray-600' : 'bg-gula-dark hover:bg-gula-accent text-gula-cream'} font-bold uppercase text-xs py-2.5 rounded-xl transition-colors">
+                                ${item.available === false ? 'Agotado' : 'Agregar al pedido'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderCombos() {
+            if (!combosItems.length) {
+                document.getElementById("combos-grid").innerHTML = `
+                    <div class="col-span-full bg-gula-dark/60 border border-gula-cream/15 rounded-3xl p-8 text-center text-gula-cream/80">
+                        Todavía no hay promos ni baldes cargados.
+                    </div>
+                `;
+                return;
+            }
+            document.getElementById("combos-grid").innerHTML = combosItems.map(c => `
+                <article class="bg-gula-dark border border-gula-accent/50 rounded-3xl overflow-hidden p-5 flex flex-col">
+                    <div class="flex items-center gap-2.5">
+                        <div class="gula-logo-frame w-9 h-9 rounded-full border border-gula-cream/50 shrink-0">
+                            <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
+                        </div>
+                        <h3 class="font-display text-2xl text-gula-cream uppercase leading-tight">${c.name}</h3>
+                    </div>
+                    <p class="text-sm text-gula-cream/85 my-2 flex-1">${c.desc}</p>
+                    <div class="flex items-center justify-between pt-3 border-t border-gula-cream/15">
+                        <span class="font-display text-2xl">${formatARS(c.price)}</span>
+                        <button type="button" onclick="addToCart('${c.id}','combo')" class="bg-gula-cream text-gula-dark font-bold text-xs uppercase px-4 py-2 rounded-xl">Sumar</button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        function addToCart(id, type) {
+            const src = type === "combo" ? combosItems : menuItems;
+            const p = src.find(x => String(x.id) === String(id));
+            if (!p || (type !== "combo" && p.available === false)) return;
+
+            const variant = type === "menu" ? getActiveVariant(p) : null;
+            const name = variant ? `${p.name} (${variant.label})` : p.name;
+            const price = variant ? Number(variant.price) : Number(p.price || 0);
+            const key = `${type}-${p.id}-${variant ? variant.label : "base"}`;
+
+            const ex = cart.find(i => i.key === key);
+            if (ex) ex.qty += 1;
+            else cart.push({ key, name, price, qty: 1 });
+
+            updateCartUI();
+            const drawer = document.getElementById("cart-drawer");
+            if (drawer.classList.contains("translate-x-full")) toggleCart();
+        }
+
+        function changeQty(key, delta) {
+            const item = cart.find(i => i.key === key);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById("cart-badge").textContent = cart.reduce((a, i) => a + i.qty, 0);
+            document.getElementById("cart-total").textContent = formatARS(cart.reduce((a, i) => a + i.price * i.qty, 0));
+            const container = document.getElementById("cart-items");
+            if (!cart.length) {
+                container.innerHTML = `<p class="text-sm text-gray-500 text-center py-8">Tu pedido está vacío.</p>`;
+                return;
+            }
+            container.innerHTML = cart.map(i => `
+                <div class="bg-white rounded-xl p-3 flex justify-between items-center gap-3 text-sm shadow-sm">
+                    <div>
+                        <div class="font-bold text-gula-charcoal">${i.name}</div>
+                        <div class="text-xs text-gray-500">${formatARS(i.price * i.qty)}</div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeQty('${i.key}', -1)" class="w-7 h-7 rounded-lg bg-gula-creamDark font-bold">-</button>
+                        <span class="font-bold w-5 text-center">${i.qty}</span>
+                        <button type="button" onclick="changeQty('${i.key}', 1)" class="w-7 h-7 rounded-lg bg-gula-dark text-gula-cream font-bold">+</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart() {
+            document.getElementById("cart-drawer").classList.toggle("translate-x-full");
+            document.getElementById("cart-overlay").classList.toggle("hidden");
+        }
+
+        function updateBranchUI() {
+            const k = document.getElementById("branch-select").value;
+            const btn = document.getElementById("cart-submit-btn");
+            btn.textContent = k === "san-martin" ? "CONTACTAR SAN MARTÍN" : "CONFIRMAR POR WHATSAPP";
+        }
+
+        function sendOrder() {
+            const k = document.getElementById("branch-select").value;
+            const b = BRANCHES[k];
+            if (!cart.length) {
+                const drawer = document.getElementById("cart-drawer");
+                if (drawer.classList.contains("translate-x-full")) toggleCart();
+                return;
+            }
+            const name = document.getElementById("customer-name").value.trim() || "Cliente";
+            const addr = document.getElementById("customer-address").value.trim();
+            const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
+            const msg = `Hola *Dr. GULA* (${b.name})! Pedido de ${name} (${addr || "Retiro"}):\n` +
+                cart.map(i => `- ${i.qty}x ${i.name} (${formatARS(i.price * i.qty)})`).join("\n") +
+                `\n*TOTAL: ${formatARS(total)}*`;
+            if (navigator.clipboard?.writeText) navigator.clipboard.writeText(msg).catch(() => {});
+            window.open(b.contactUrl, "_blank", "noopener,noreferrer");
+        }
+
+        window.addEventListener("DOMContentLoaded", async () => {
+            await loadMenuData();
+            renderTabs();
+            renderMenu();
+            renderCombos();
+            updateCartUI();
+            updateBranchUI();
+        });
+    </script>
+</body>
+</html>

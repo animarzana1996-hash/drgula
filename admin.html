@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Admin — Dr. GULA</title>
+  <link rel="icon" type="image/png" href="imagenes/logo.png" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -24,173 +25,670 @@
       }
     }
   </script>
+  <style>
+    .gula-logo-frame {
+      background-color: #6E0D14;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gula-logo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: translate(-5%, -2%) scale(1.38);
+      transform-origin: center;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #1A1A1A !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #printPreviewModal {
+        position: static !important;
+        inset: auto !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #printSheet {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        border-radius: 0 !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
 </head>
 <body class="bg-carbon text-crema font-sans min-h-screen">
-  <header class="bg-bordo border-b border-crema/15 px-4 py-4">
+  <header class="no-print bg-bordo border-b-4 border-rojo px-4 py-4 sticky top-0 z-30 shadow-lg">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <img src="imagenes/logo.png" onerror="this.src='https://placehold.co/80x80/6E0D14/FFF8E7?text=DG'" alt="Dr. GULA" class="w-11 h-11 rounded-full object-cover bg-crema" />
+        <div class="gula-logo-frame w-12 h-12 rounded-full border-2 border-crema shrink-0">
+          <img
+            src="imagenes/logo.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/96x96/6E0D14/FFF8E7?text=DG'"
+            alt="Dr. GULA"
+            class="gula-logo-img rounded-full"
+          />
+        </div>
         <div>
-          <h1 class="font-display text-2xl tracking-wide leading-none">PANEL ADMIN · DR. GULA</h1>
-          <p class="text-xs text-crema/75">Acceso directo sin contraseña</p>
+          <h1 class="font-display text-2xl tracking-wide leading-none text-yellow-300">PANEL ADMIN · DR. GULA</h1>
+          <p id="storageStats" class="text-xs text-crema/75">Acceso directo sin contraseña</p>
         </div>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" onclick="exportMenuJson()" class="bg-crema text-bordo font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
+        <button type="button" onclick="openPrintPreview()" class="bg-yellow-300 hover:bg-yellow-200 text-bordo font-bold text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+          Imprimir menú
+        </button>
+        <button type="button" onclick="reloadFromServerJson()" class="bg-white/10 hover:bg-white/20 border border-crema/25 text-crema font-bold text-sm px-3.5 py-2 rounded-xl cursor-pointer">
+          Sincronizar menu.json
+        </button>
+        <button type="button" onclick="exportMenuJson()" class="bg-crema hover:bg-white text-bordo font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
           Descargar menu.json
         </button>
-        <label class="bg-[#121212] border border-crema/25 text-crema font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
+        <label class="bg-[#121212] hover:bg-black border border-crema/25 text-crema font-bold text-sm px-4 py-2 rounded-xl cursor-pointer">
           Importar JSON
           <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
         </label>
-        <a href="index.html" class="bg-rojo text-crema font-bold text-sm px-4 py-2 rounded-xl">
-          Volver al menú
+        <a href="menu.html" class="bg-white/10 hover:bg-white/20 border border-crema/25 text-crema font-bold text-sm px-3.5 py-2 rounded-xl">
+          Ver menú
+        </a>
+        <a href="index.html" class="bg-rojo hover:bg-red-700 text-crema font-bold text-sm px-4 py-2 rounded-xl">
+          Inicio
         </a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto p-4 grid lg:grid-cols-3 gap-6">
-    <!-- Formulario -->
-    <form id="productForm" class="bg-[#121212] border border-crema/15 rounded-2xl p-5 space-y-4 h-fit">
-      <h2 id="formTitle" class="font-display text-2xl text-crema">Cargar producto</h2>
-      <input type="hidden" id="prodId" />
-
-      <div>
-        <label class="block text-xs uppercase text-crema/70 mb-1">Nombre</label>
-        <input id="prodName" type="text" required placeholder="Ej: Doble Gula Bacon" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+  <main class="no-print max-w-6xl mx-auto p-4 space-y-5">
+    <section class="grid grid-cols-3 gap-3">
+      <div class="bg-[#121212] border border-crema/15 rounded-2xl p-4">
+        <div class="text-xs uppercase text-crema/60">Total productos</div>
+        <div id="statTotal" class="font-display text-3xl text-crema">0</div>
       </div>
+      <div class="bg-[#121212] border border-crema/15 rounded-2xl p-4">
+        <div class="text-xs uppercase text-crema/60">Disponibles</div>
+        <div id="statAvailable" class="font-display text-3xl text-emerald-400">0</div>
+      </div>
+      <div class="bg-[#121212] border border-crema/15 rounded-2xl p-4">
+        <div class="text-xs uppercase text-crema/60">Agotados</div>
+        <div id="statUnavailable" class="font-display text-3xl text-yellow-300">0</div>
+      </div>
+    </section>
 
-      <div class="grid grid-cols-2 gap-3">
+    <div class="grid lg:grid-cols-3 gap-6 items-start">
+      <form id="productForm" class="bg-[#121212] border border-crema/15 rounded-2xl p-5 space-y-4 min-w-0">
+        <h2 id="formTitle" class="font-display text-2xl text-crema">Cargar producto</h2>
+        <input type="hidden" id="prodId" />
+
         <div>
-          <label class="block text-xs uppercase text-crema/70 mb-1">Categoría</label>
-          <select id="prodCategory" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm">
-            <option>Clásicas</option>
-            <option>Dobles</option>
-            <option>Especiales del Doc</option>
-            <option>Papas</option>
-            <option>Bebidas</option>
-          </select>
+          <label class="block text-xs uppercase text-crema/70 mb-1">Nombre</label>
+          <input id="prodName" type="text" required placeholder="Ej: Cheeseburger o Latón Cerveza" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
         </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="min-w-0">
+            <label class="block text-xs uppercase text-crema/70 mb-1">Categoría</label>
+            <select id="prodCategory" onchange="handleCategoryChange()" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm">
+              <option>Clásicas</option>
+              <option>Dobles</option>
+              <option>Especiales del Doc</option>
+              <option>Papas</option>
+              <option>Adiciones</option>
+              <option>Bebidas</option>
+            </select>
+          </div>
+          <div class="min-w-0">
+            <label class="block text-xs uppercase text-crema/70 mb-1">Precio base (opcional)</label>
+            <input id="prodPrice" type="number" min="0" placeholder="Si no usás variantes" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+          </div>
+        </div>
+
         <div>
-          <label class="block text-xs uppercase text-crema/70 mb-1">Precio (ARS)</label>
-          <input id="prodPrice" type="number" min="0" required placeholder="9500" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+          <label class="block text-xs uppercase text-crema/70 mb-1">Descripción</label>
+          <textarea id="prodDesc" rows="2" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" placeholder="Ingredientes o detalles..."></textarea>
         </div>
+
+        <div class="border border-crema/15 rounded-xl p-3 space-y-3 bg-carbon/50 overflow-hidden">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="min-w-0">
+              <label class="block text-xs uppercase text-crema/70 mb-1">Etiqueta (Badge)</label>
+              <input id="prodBadge" type="text" placeholder="Ej: Recomendada / Fría" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+            </div>
+            <div class="min-w-0">
+              <label class="block text-xs uppercase text-crema/70 mb-1">Ruta foto principal</label>
+              <input id="prodImage" type="text" value="imagenes/logo.png" oninput="setPreview('prevMain', this.value.trim())" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3 pt-1 border-t border-crema/10">
+            <img id="prevMain" src="imagenes/logo.png" onerror="this.src='https://placehold.co/96x96/6E0D14/FFF8E7?text=DG'" alt="Vista previa principal" class="w-14 h-14 rounded-xl object-cover border border-crema/20 shrink-0 bg-bordo" />
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-crema">Foto principal</span>
+                <button type="button" onclick="clearPhoto('prodImage', 'prevMain', 'imagenes/logo.png')" class="text-[11px] text-crema/75 hover:text-white underline cursor-pointer shrink-0">
+                  Logo
+                </button>
+              </div>
+              <input type="file" accept="image/*" onchange="handleVariantFile(this, document.getElementById('prodImage'), 'prevMain')" class="block w-full text-[11px] text-crema/70 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-bordo file:text-crema file:text-xs file:cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <div class="border border-crema/15 rounded-xl p-3 space-y-3 bg-carbon/50 overflow-hidden">
+          <div class="flex items-center justify-between gap-2">
+            <span id="variantsTitle" class="text-xs uppercase font-bold text-crema/80">Variantes / Sabores</span>
+            <label class="flex items-center gap-1.5 text-xs cursor-pointer shrink-0">
+              <input id="hasVariants" type="checkbox" class="accent-rojo" onchange="toggleVariantsBox()" />
+              Activar
+            </label>
+          </div>
+
+          <div id="variantsBox" class="hidden space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button type="button" onclick="addVariantRow()" class="bg-bordo hover:bg-rojo text-crema text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                + Agregar opción
+              </button>
+              <div class="flex items-center gap-2 text-[11px]">
+                <button type="button" onclick="applyPreset('burger')" class="underline text-crema/75 hover:text-white cursor-pointer">Base burgers</button>
+                <button type="button" onclick="applyPreset('drink')" class="underline text-yellow-300/90 hover:text-yellow-200 cursor-pointer">Base gaseosas</button>
+              </div>
+            </div>
+
+            <div id="variantRows" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <label class="flex items-center gap-2 text-sm cursor-pointer">
+          <input id="prodAvailable" type="checkbox" checked class="accent-rojo" />
+          Disponible en carta
+        </label>
+
+        <div class="flex gap-2">
+          <button type="submit" class="flex-1 bg-rojo hover:bg-red-700 text-crema font-bold py-2.5 rounded-xl cursor-pointer">
+            Guardar
+          </button>
+          <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold cursor-pointer">
+            Limpiar
+          </button>
+        </div>
+      </form>
+
+      <div class="lg:col-span-2 bg-[#121212] border border-crema/15 rounded-2xl p-5 overflow-x-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="font-display text-2xl text-crema">Productos cargados</h2>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="filterCategory" onchange="renderTable()" class="bg-carbon border border-crema/20 rounded-xl px-3 py-1.5 text-xs font-semibold">
+              <option value="Todas">Todas</option>
+              <option>Clásicas</option>
+              <option>Dobles</option>
+              <option>Especiales del Doc</option>
+              <option>Papas</option>
+              <option>Adiciones</option>
+              <option>Bebidas</option>
+            </select>
+            <input id="filterSearch" type="search" oninput="renderTable()" placeholder="Buscar..." class="bg-carbon border border-crema/20 rounded-xl px-3 py-1.5 text-xs w-36" />
+            <button type="button" onclick="restoreDefault()" class="text-xs underline text-crema/75 hover:text-white cursor-pointer">
+              Restaurar base
+            </button>
+          </div>
+        </div>
+
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase text-crema/60 border-b border-crema/15">
+            <tr>
+              <th class="py-2 pr-3">Producto</th>
+              <th class="py-2 pr-3">Categoría</th>
+              <th class="py-2 pr-3">Precio</th>
+              <th class="py-2 pr-3">Estado</th>
+              <th class="py-2 text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody" class="divide-y divide-crema/10"></tbody>
+        </table>
       </div>
-
-      <div>
-        <label class="block text-xs uppercase text-crema/70 mb-1">Descripción</label>
-        <textarea id="prodDesc" rows="2" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" placeholder="Ingredientes y detalles..."></textarea>
-      </div>
-
-      <div>
-        <label class="block text-xs uppercase text-crema/70 mb-1">Ruta de imagen (por defecto logo)</label>
-        <input id="prodImage" type="text" value="imagenes/logo.png" class="w-full bg-carbon border border-crema/20 rounded-xl px-3 py-2 text-sm" />
-      </div>
-
-      <label class="flex items-center gap-2 text-sm cursor-pointer">
-        <input id="prodAvailable" type="checkbox" checked class="accent-rojo" />
-        Disponible en carta
-      </label>
-
-      <div class="flex gap-2">
-        <button type="submit" class="flex-1 bg-rojo hover:bg-red-700 text-crema font-bold py-2.5 rounded-xl cursor-pointer">
-          Guardar
-        </button>
-        <button type="button" onclick="resetForm()" class="px-4 py-2.5 rounded-xl bg-white/10 text-sm font-semibold cursor-pointer">
-          Limpiar
-        </button>
-      </div>
-    </form>
-
-    <!-- Listado -->
-    <div class="lg:col-span-2 bg-[#121212] border border-crema/15 rounded-2xl p-5 overflow-x-auto">
-      <div class="flex items-center justify-between gap-2 mb-4">
-        <h2 class="font-display text-2xl text-crema">Productos cargados</h2>
-        <button type="button" onclick="restoreDefault()" class="text-xs underline text-crema/75 hover:text-white cursor-pointer">
-          Restaurar base
-        </button>
-      </div>
-
-      <table class="w-full text-sm text-left">
-        <thead class="text-xs uppercase text-crema/60 border-b border-crema/15">
-          <tr>
-            <th class="py-2 pr-3">Producto</th>
-            <th class="py-2 pr-3">Categoría</th>
-            <th class="py-2 pr-3">Precio</th>
-            <th class="py-2 pr-3">Estado</th>
-            <th class="py-2 text-right">Acciones</th>
-          </tr>
-        </thead>
-        <tbody id="adminTableBody" class="divide-y divide-crema/10"></tbody>
-      </table>
     </div>
   </main>
 
+  <!-- Modal / Hoja imprimible del menú -->
+  <div id="printPreviewModal" class="fixed inset-0 z-50 hidden bg-black/80 overflow-y-auto p-4 sm:p-8">
+    <div id="printSheet" class="max-w-4xl mx-auto bg-crema text-carbon rounded-3xl shadow-2xl border-4 border-bordo overflow-hidden">
+      <div class="no-print bg-carbon text-crema px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-crema/15">
+        <div class="flex flex-wrap items-center gap-3 text-xs">
+          <label class="flex items-center gap-1.5">
+            <span class="text-crema/70 uppercase font-bold">Categoría:</span>
+            <select id="printCategory" onchange="renderPrintSheet()" class="bg-[#121212] border border-crema/25 rounded-lg px-2.5 py-1.5 text-crema">
+              <option value="Todas">Todas</option>
+              <option>Clásicas</option>
+              <option>Dobles</option>
+              <option>Especiales del Doc</option>
+              <option>Papas</option>
+              <option>Adiciones</option>
+              <option>Bebidas</option>
+            </select>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input id="printIncludeSoldOut" type="checkbox" checked onchange="renderPrintSheet()" class="accent-rojo" />
+            Incluir agotados
+          </label>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="window.print()" class="bg-rojo hover:bg-red-700 text-crema font-bold text-xs uppercase px-4 py-2 rounded-xl cursor-pointer">
+            Imprimir / Guardar PDF
+          </button>
+          <button type="button" onclick="closePrintPreview()" class="bg-white/10 hover:bg-white/20 text-crema font-bold text-xs uppercase px-3 py-2 rounded-xl cursor-pointer">
+            Cerrar
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-bordo text-crema px-6 py-6 flex flex-wrap items-center justify-between gap-4 border-b-4 border-rojo">
+        <div class="flex items-center gap-4">
+          <div class="gula-logo-frame w-16 h-16 rounded-full border-2 border-crema shrink-0">
+            <img src="imagenes/logo.png" onerror="this.src='https://placehold.co/96x96/6E0D14/FFF8E7?text=DG'" alt="Dr. GULA" class="gula-logo-img rounded-full" />
+          </div>
+          <div>
+            <h2 class="font-display text-3xl sm:text-4xl tracking-wide text-yellow-300 leading-none">DR. GULA · MENÚ</h2>
+            <p class="text-xs sm:text-sm text-crema/85 mt-1">La Cura para tu Hambre • Mendoza</p>
+          </div>
+        </div>
+        <div class="text-right text-xs text-crema/85">
+          <div id="printScopeLabel" class="font-bold uppercase text-yellow-300">Carta completa</div>
+          <div id="printDateLabel"></div>
+        </div>
+      </div>
+
+      <div id="printContent" class="p-6 sm:p-8 space-y-8"></div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'drgula_menu_v1';
+    const DELETED_KEY = 'drgula_menu_deleted_v1';
+    const PRINT_CATEGORIES = ['Clásicas', 'Dobles', 'Especiales del Doc', 'Papas', 'Adiciones', 'Bebidas'];
+    const BURGER_PRESET = [
+      { label: 'Triple', price: '', img: '' },
+      { label: 'Doble', price: '', img: '' },
+      { label: 'Simple', price: '', img: '' }
+    ];
+    const DRINK_PRESET = [
+      { label: 'Coca-Cola', price: 2700, img: '' },
+      { label: 'Sprite', price: 2700, img: '' },
+      { label: 'Fanta', price: 2700, img: '' }
+    ];
     const DEFAULT_MENU = [
-      { id: 1, name: 'Gula Clásica', category: 'Clásicas', price: 8500, description: 'Medallón smash, cheddar, cebolla, pepinillos y salsa del Doc.', available: true, image: 'imagenes/logo.png' },
-      { id: 2, name: 'Doble Inyección', category: 'Dobles', price: 11200, description: 'Doble medallón, doble cheddar, bacon crocante y salsa especial.', available: true, image: 'imagenes/logo.png' },
-      { id: 3, name: 'Dr. Gula Especial', category: 'Especiales del Doc', price: 12500, description: 'Doble smash, provoleta fundida, cebolla caramelizada y alioli.', available: true, image: 'imagenes/logo.png' },
-      { id: 4, name: 'Papas Diagnóstico', category: 'Papas', price: 5400, description: 'Papas crocantes con cheddar líquido y verdeo.', available: true, image: 'imagenes/logo.png' },
-      { id: 5, name: 'Gaseosa Lata', category: 'Bebidas', price: 2200, description: 'Línea Coca-Cola 354 ml bien fría.', available: true, image: 'imagenes/logo.png' }
+      { id: 'burger-cheeseburger', name: 'Cheeseburger', category: 'Clásicas', price: 16500, badge: 'Triple a Simple', desc: 'Pan Brioche, medallón de carne, cheddar, mayonesa, ketchup y cebolla picada.', available: true, img: 'imagenes/logo.png' },
+      { id: 'burger-dr-gula-doble', name: 'Dr. Gula Doble', category: 'Especiales del Doc', price: 16500, badge: 'Recomendada', desc: 'Pan Brioche, medallón de carne, cheddar, provolone, mayonesa de ajo y champiñones.', available: true, img: 'imagenes/logo.png' },
+      { id: 'papas-guleras', name: 'Papas Guleras', category: 'Papas', price: 12000, badge: 'Con cheddar', desc: 'Papas fritas, cheddar, panceta y verdeo.', available: true, img: 'imagenes/logo.png' },
+      {
+        id: 'bebida-gaseosa-500',
+        name: 'Gaseosa 500ml',
+        category: 'Bebidas',
+        price: 2700,
+        badge: 'Fría',
+        desc: 'Botella 500ml. Elegí sabor.',
+        available: true,
+        img: 'imagenes/logo.png',
+        variants: [
+          { label: 'Coca-Cola', price: 2700, img: 'imagenes/logo.png' },
+          { label: 'Sprite', price: 2700, img: 'imagenes/logo.png' }
+        ]
+      }
     ];
 
     let items = [];
+    let variantSeq = 0;
+
+    function normalize(i) {
+      const baseImg = i.img ?? i.image ?? 'imagenes/logo.png';
+      const variants = Array.isArray(i.variants)
+        ? i.variants.map(v => ({ ...v, img: v.img ?? v.image ?? baseImg }))
+        : undefined;
+      return {
+        ...i,
+        id: String(i.id),
+        desc: i.desc ?? i.description ?? '',
+        img: baseImg,
+        badge: i.badge || 'Disponible',
+        variants
+      };
+    }
+
+    function updateStats() {
+      const total = items.length;
+      const available = items.filter(i => i.available !== false).length;
+      const unavailable = total - available;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAvailable').textContent = available;
+      document.getElementById('statUnavailable').textContent = unavailable;
+
+      const raw = localStorage.getItem(STORAGE_KEY) || '';
+      const kb = Math.round(new Blob([raw]).size / 1024);
+      document.getElementById('storageStats').textContent = `Guardado local: ~${kb} KB • Sin contraseña`;
+    }
 
     function loadItems() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         const parsed = raw ? JSON.parse(raw) : null;
-        items = Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_MENU];
+        items = Array.isArray(parsed) && parsed.length ? parsed.map(normalize) : DEFAULT_MENU.map(normalize);
       } catch (_) {
-        items = [...DEFAULT_MENU];
+        items = DEFAULT_MENU.map(normalize);
       }
       renderTable();
     }
 
     function saveItems() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (_) {
+        alert('No se pudo guardar en el navegador: el tamaño de las fotos superó el límite de localStorage.');
+      }
       renderTable();
     }
 
     function renderTable() {
+      const cat = document.getElementById('filterCategory')?.value || 'Todas';
+      const q = (document.getElementById('filterSearch')?.value || '').trim().toLowerCase();
+      const filtered = items.filter(item => {
+        const okCat = cat === 'Todas' || item.category === cat;
+        const okQ = !q || item.name.toLowerCase().includes(q) || (item.desc || '').toLowerCase().includes(q);
+        return okCat && okQ;
+      });
+
       const tbody = document.getElementById('adminTableBody');
-      tbody.innerHTML = items.map(item => `
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-crema/60">No hay productos para este filtro.</td></tr>`;
+        updateStats();
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
         <tr>
-          <td class="py-3 pr-3 font-semibold">${item.name}</td>
+          <td class="py-3 pr-3">
+            <div class="flex items-center gap-2.5">
+              <img src="${item.img || 'imagenes/logo.png'}" onerror="this.src='imagenes/logo.png'" alt="${item.name}" class="w-10 h-10 rounded-lg object-cover bg-bordo shrink-0" />
+              <div>
+                <div class="font-semibold leading-tight">${item.name}</div>
+                ${Array.isArray(item.variants) && item.variants.length ? `<div class="text-[11px] text-yellow-300/90">${item.variants.map(v => v.label).join(' · ')}</div>` : ''}
+              </div>
+            </div>
+          </td>
           <td class="py-3 pr-3 text-crema/75">${item.category}</td>
           <td class="py-3 pr-3">$${Number(item.price || 0).toLocaleString('es-AR')}</td>
           <td class="py-3 pr-3">
-            <button type="button" onclick="toggleAvailable(${item.id})" class="px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer ${
+            <button type="button" onclick="toggleAvailable('${item.id}')" class="px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer ${
               item.available !== false ? 'bg-emerald-700 text-white' : 'bg-white/15 text-crema/70'
             }">
               ${item.available !== false ? 'Disponible' : 'Agotado'}
             </button>
           </td>
           <td class="py-3 text-right space-x-2 whitespace-nowrap">
-            <button type="button" onclick="editItem(${item.id})" class="text-crema underline text-xs cursor-pointer">Editar</button>
-            <button type="button" onclick="deleteItem(${item.id})" class="text-red-400 underline text-xs cursor-pointer">Borrar</button>
+            <button type="button" onclick="editItem('${item.id}')" class="text-crema underline text-xs cursor-pointer">Editar</button>
+            <button type="button" onclick="deleteItem('${item.id}')" class="text-red-400 underline text-xs cursor-pointer">Borrar</button>
           </td>
         </tr>
       `).join('');
+      updateStats();
+    }
+
+    function openPrintPreview() {
+      const currentFilter = document.getElementById('filterCategory')?.value || 'Todas';
+      document.getElementById('printCategory').value = currentFilter;
+      document.getElementById('printDateLabel').textContent =
+        'Emitido: ' + new Date().toLocaleString('es-AR', { timeZone: 'America/Argentina/Mendoza' });
+      renderPrintSheet();
+      document.getElementById('printPreviewModal').classList.remove('hidden');
+    }
+
+    function closePrintPreview() {
+      document.getElementById('printPreviewModal').classList.add('hidden');
+    }
+
+    function renderPrintSheet() {
+      const selectedCat = document.getElementById('printCategory')?.value || 'Todas';
+      const includeSoldOut = document.getElementById('printIncludeSoldOut')?.checked ?? true;
+      document.getElementById('printScopeLabel').textContent =
+        selectedCat === 'Todas' ? 'Carta completa' : `Categoría: ${selectedCat}`;
+
+      const catsToRender = selectedCat === 'Todas' ? PRINT_CATEGORIES : [selectedCat];
+      const container = document.getElementById('printContent');
+
+      const sectionsHtml = catsToRender.map(cat => {
+        const list = items.filter(item => {
+          if (item.category !== cat) return false;
+          if (!includeSoldOut && item.available === false) return false;
+          return true;
+        });
+        if (!list.length) return '';
+
+        const rowsHtml = list.map(item => {
+          const soldOut = item.available === false;
+          const variantsHtml = Array.isArray(item.variants) && item.variants.length
+            ? `<div class="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-bordo">
+                ${item.variants.map(v => `<span>• ${v.label}: $${Number(v.price || 0).toLocaleString('es-AR')}</span>`).join('')}
+               </div>`
+            : '';
+
+          return `
+            <div class="print-break-avoid flex items-baseline justify-between gap-4 py-2.5 border-b border-bordo/15">
+              <div class="min-w-0">
+                <div class="font-bold text-base text-carbon flex items-center gap-2 flex-wrap">
+                  <span>${item.name}</span>
+                  ${soldOut ? '<span class="text-[10px] uppercase px-2 py-0.5 rounded bg-carbon text-crema">Agotado</span>' : ''}
+                </div>
+                ${item.desc ? `<p class="text-xs text-carbon/75 mt-0.5">${item.desc}</p>` : ''}
+                ${variantsHtml}
+              </div>
+              <div class="font-display text-lg text-bordo shrink-0">
+                $${Number(item.price || 0).toLocaleString('es-AR')}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <section class="print-break-avoid space-y-2">
+            <h3 class="font-display text-2xl uppercase text-bordo border-b-2 border-bordo pb-1">${cat}</h3>
+            <div>${rowsHtml}</div>
+          </section>
+        `;
+      }).filter(Boolean).join('');
+
+      container.innerHTML = sectionsHtml || '<p class="text-center text-carbon/70 py-8">No hay productos para imprimir con este filtro.</p>';
+    }
+
+    function createVariantRowElement(v = {}) {
+      const uid = ++variantSeq;
+      const label = v.label ?? '';
+      const price = v.price ?? '';
+      const img = v.img ?? v.image ?? '';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'variant-row border-t border-crema/10 pt-2.5 space-y-2';
+      wrap.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <div class="sm:col-span-5">
+            <label class="block text-[10px] uppercase text-crema/60 mb-0.5">Nombre</label>
+            <input type="text" value="${label.replace(/"/g, '&quot;')}" placeholder="Ej: Quilmes" class="var-label w-full bg-carbon border border-crema/20 rounded-lg px-2 py-1.5 text-xs font-bold text-yellow-300" />
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[10px] uppercase text-crema/60 mb-0.5">Precio</label>
+            <input type="number" min="0" value="${price}" placeholder="5000" class="var-price w-full bg-carbon border border-crema/20 rounded-lg px-2 py-1.5 text-xs" />
+          </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[10px] uppercase text-crema/60 mb-0.5">Ruta foto</label>
+            <input type="text" value="${img.replace(/"/g, '&quot;')}" placeholder="imagenes/opcion.png" oninput="setPreview('prevVar_${uid}', this.value.trim())" class="var-img w-full bg-carbon border border-crema/20 rounded-lg px-2 py-1.5 text-xs" />
+          </div>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <img id="prevVar_${uid}" src="${img}" onerror="this.classList.add('hidden')" class="w-12 h-12 rounded-xl object-cover ${img ? '' : 'hidden'} border border-crema/20 shrink-0 bg-bordo" alt="Vista previa opción" />
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-crema/70">Archivo o quitar</span>
+              <button type="button" onclick="removeVariantRow(this)" class="text-[11px] text-red-300 hover:text-red-200 underline cursor-pointer shrink-0">Quitar fila</button>
+            </div>
+            <input type="file" accept="image/*" onchange="handleVariantFile(this, this.closest('.variant-row').querySelector('.var-img'), 'prevVar_${uid}')" class="block w-full text-[11px] text-crema/70 file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:bg-bordo file:text-crema file:text-xs file:cursor-pointer" />
+          </div>
+        </div>
+      `;
+      return wrap;
+    }
+
+    function renderVariantRows(list = []) {
+      const container = document.getElementById('variantRows');
+      container.innerHTML = '';
+      list.forEach(v => container.appendChild(createVariantRowElement(v)));
+    }
+
+    function addVariantRow(v = {}) {
+      document.getElementById('variantRows').appendChild(createVariantRowElement(v));
+    }
+
+    function removeVariantRow(btn) {
+      const container = document.getElementById('variantRows');
+      const row = btn.closest('.variant-row');
+      if (container.children.length <= 1) {
+        row.querySelector('.var-label').value = '';
+        row.querySelector('.var-price').value = '';
+        row.querySelector('.var-img').value = '';
+        const img = row.querySelector('img');
+        img.src = '';
+        img.classList.add('hidden');
+        return;
+      }
+      row.remove();
+    }
+
+    function applyPreset(kind) {
+      const preset = kind === 'drink' ? DRINK_PRESET : BURGER_PRESET;
+      document.getElementById('hasVariants').checked = true;
+      toggleVariantsBox();
+      renderVariantRows(preset);
+    }
+
+    function handleCategoryChange() {
+      const cat = document.getElementById('prodCategory').value;
+      document.getElementById('variantsTitle').textContent =
+        cat === 'Bebidas' ? 'Sabores / tipos de bebida (dinámicos)' : 'Variantes (dinámicas)';
+
+      if (cat === 'Bebidas') {
+        if (!document.getElementById('prodBadge').value.trim()) {
+          document.getElementById('prodBadge').value = 'Fría';
+        }
+        if (!document.getElementById('hasVariants').checked) {
+          document.getElementById('hasVariants').checked = true;
+          toggleVariantsBox();
+          if (!document.getElementById('variantRows').children.length) {
+            renderVariantRows([DRINK_PRESET[0], DRINK_PRESET[1]]);
+          }
+        }
+      }
+    }
+
+    function toggleVariantsBox() {
+      const checked = document.getElementById('hasVariants').checked;
+      document.getElementById('variantsBox').classList.toggle('hidden', !checked);
+      if (checked && !document.getElementById('variantRows').children.length) {
+        const cat = document.getElementById('prodCategory').value;
+        renderVariantRows(cat === 'Bebidas' ? [DRINK_PRESET[0], DRINK_PRESET[1]] : [BURGER_PRESET[0]]);
+      }
+    }
+
+    function setPreview(imgId, src) {
+      const el = document.getElementById(imgId);
+      if (!el) return;
+      if (src) {
+        el.src = src;
+        el.classList.remove('hidden');
+      } else {
+        el.src = '';
+        el.classList.add('hidden');
+      }
+    }
+
+    function clearPhoto(inputId, previewId, fallbackValue) {
+      document.getElementById(inputId).value = fallbackValue;
+      setPreview(previewId, fallbackValue);
+    }
+
+    function handleVariantFile(input, targetInput, previewId) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 600;
+          const scale = Math.min(1, maxW / img.width);
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
+          if (targetInput) targetInput.value = dataUrl;
+          setPreview(previewId, dataUrl);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     }
 
     document.getElementById('productForm').addEventListener('submit', e => {
       e.preventDefault();
       const idVal = document.getElementById('prodId').value;
+      const existing = idVal ? items.find(i => String(i.id) === String(idVal)) : null;
+      const category = document.getElementById('prodCategory').value;
+      const baseImg = document.getElementById('prodImage').value.trim() || 'imagenes/logo.png';
+      const rawBasePrice = document.getElementById('prodPrice').value;
+      const basePrice = rawBasePrice !== '' ? Number(rawBasePrice) : 0;
+
+      let variants;
+      if (document.getElementById('hasVariants').checked) {
+        const rows = Array.from(document.querySelectorAll('#variantRows .variant-row'));
+        const parsedVariants = rows
+          .map((row, idx) => {
+            const label = row.querySelector('.var-label').value.trim();
+            const priceRaw = row.querySelector('.var-price').value;
+            const img = row.querySelector('.var-img').value.trim() || baseImg;
+            if (!label && priceRaw === '' && !row.querySelector('.var-img').value.trim()) return null;
+            return {
+              label: label || `Opción ${idx + 1}`,
+              price: priceRaw !== '' ? Number(priceRaw) : basePrice,
+              img
+            };
+          })
+          .filter(Boolean);
+
+        if (parsedVariants.length) variants = parsedVariants;
+      }
+
       const payload = {
-        id: idVal ? Number(idVal) : Date.now(),
+        ...existing,
+        id: idVal ? String(idVal) : String(Date.now()),
         name: document.getElementById('prodName').value.trim(),
-        category: document.getElementById('prodCategory').value,
-        price: Number(document.getElementById('prodPrice').value || 0),
-        description: document.getElementById('prodDesc').value.trim(),
-        image: document.getElementById('prodImage').value.trim() || 'imagenes/logo.png',
-        available: document.getElementById('prodAvailable').checked
+        category,
+        price: variants ? (variants[0].price || basePrice) : basePrice,
+        desc: document.getElementById('prodDesc').value.trim(),
+        badge: document.getElementById('prodBadge').value.trim() || (category === 'Bebidas' ? 'Fría' : 'Disponible'),
+        img: baseImg,
+        available: document.getElementById('prodAvailable').checked,
+        variants
       };
       if (idVal) {
-        items = items.map(i => i.id === payload.id ? payload : i);
+        items = items.map(i => String(i.id) === payload.id ? payload : i);
       } else {
         items.push(payload);
       }
@@ -199,25 +697,50 @@
     });
 
     function editItem(id) {
-      const item = items.find(i => i.id === id);
+      const item = items.find(i => String(i.id) === String(id));
       if (!item) return;
       document.getElementById('formTitle').textContent = 'Editar producto';
       document.getElementById('prodId').value = item.id;
       document.getElementById('prodName').value = item.name;
       document.getElementById('prodCategory').value = item.category;
-      document.getElementById('prodPrice').value = item.price;
-      document.getElementById('prodDesc').value = item.description || '';
-      document.getElementById('prodImage').value = item.image || 'imagenes/logo.png';
+      document.getElementById('prodPrice').value = item.price ?? '';
+      document.getElementById('prodDesc').value = item.desc || '';
+      document.getElementById('prodBadge').value = item.badge || '';
+      document.getElementById('prodImage').value = item.img || 'imagenes/logo.png';
+      setPreview('prevMain', item.img || 'imagenes/logo.png');
       document.getElementById('prodAvailable').checked = item.available !== false;
+
+      const hasV = Array.isArray(item.variants) && item.variants.length > 0;
+      document.getElementById('hasVariants').checked = hasV;
+      toggleVariantsBox();
+      if (hasV) {
+        renderVariantRows(item.variants);
+      } else {
+        renderVariantRows([]);
+      }
+      document.getElementById('variantsTitle').textContent =
+        item.category === 'Bebidas' ? 'Sabores / tipos de bebida (dinámicos)' : 'Variantes (dinámicas)';
+
+      document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function toggleAvailable(id) {
-      items = items.map(i => i.id === id ? { ...i, available: i.available === false ? true : false } : i);
+      items = items.map(i => String(i.id) === String(id) ? { ...i, available: i.available === false ? true : false } : i);
       saveItems();
     }
 
     function deleteItem(id) {
-      items = items.filter(i => i.id !== id);
+      const target = String(id);
+      const item = items.find(i => String(i.id) === target);
+      if (!confirm(`¿Borrar "${item?.name || 'este producto'}"?`)) return;
+      items = items.filter(i => String(i.id) !== target);
+      try {
+        const deleted = JSON.parse(localStorage.getItem(DELETED_KEY) || '[]').map(String);
+        if (!deleted.includes(target)) {
+          deleted.push(target);
+          localStorage.setItem(DELETED_KEY, JSON.stringify(deleted));
+        }
+      } catch (_) {}
       saveItems();
     }
 
@@ -225,13 +748,35 @@
       document.getElementById('formTitle').textContent = 'Cargar producto';
       document.getElementById('productForm').reset();
       document.getElementById('prodId').value = '';
+      document.getElementById('prodPrice').value = '';
       document.getElementById('prodImage').value = 'imagenes/logo.png';
+      setPreview('prevMain', 'imagenes/logo.png');
       document.getElementById('prodAvailable').checked = true;
+      document.getElementById('hasVariants').checked = false;
+      toggleVariantsBox();
+      renderVariantRows([]);
     }
 
     function restoreDefault() {
-      items = [...DEFAULT_MENU];
+      if (!confirm('¿Restaurar los productos base y borrar los cambios locales?')) return;
+      localStorage.removeItem(DELETED_KEY);
+      items = DEFAULT_MENU.map(normalize);
       saveItems();
+    }
+
+    async function reloadFromServerJson() {
+      try {
+        const res = await fetch('./menu.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('No se encontró menu.json');
+        const data = await res.json();
+        const list = Array.isArray(data) ? data : data.items;
+        if (!Array.isArray(list)) throw new Error('Formato inválido');
+        localStorage.removeItem(DELETED_KEY);
+        items = list.map(normalize);
+        saveItems();
+      } catch (err) {
+        alert(err.message || 'No se pudo sincronizar menu.json.');
+      }
     }
 
     function exportMenuJson() {
@@ -249,11 +794,17 @@
       if (!file) return;
       try {
         const parsed = JSON.parse(await file.text());
-        if (Array.isArray(parsed)) {
-          items = parsed;
+        const list = Array.isArray(parsed) ? parsed : parsed.items;
+        if (Array.isArray(list)) {
+          localStorage.removeItem(DELETED_KEY);
+          items = list.map(normalize);
           saveItems();
+        } else {
+          alert('El JSON no tiene un formato válido.');
         }
-      } catch (_) {}
+      } catch (_) {
+        alert('No se pudo leer el archivo JSON.');
+      }
       e.target.value = '';
     });
 

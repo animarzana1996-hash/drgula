@@ -43,6 +43,7 @@
             width: 100%;
             background-color: #140c0c;
             overflow: hidden;
+            position: relative;
         }
         .hero-banner-img {
             width: 100%;
@@ -116,8 +117,10 @@
                     </div>
                 </a>
                 <nav class="hidden md:flex items-center gap-8 font-bold text-sm uppercase tracking-wider text-gula-cream">
-                    <a href="#menu" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Menú</a>
-                    <a href="#combos" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Combos</a>
+                    <a href="menu.html" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Menú</a>
+                    <a href="#combos" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Promos y Baldes</a>
+                    <a href="#servicio" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Food Truck</a>
+                    <a href="#cumpleanos" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Cumpleaños</a>
                     <a href="#ubicacion" class="hover:text-yellow-300 transition-colors whitespace-nowrap">Sucursales</a>
                 </nav>
                 <div class="flex items-center gap-2.5 shrink-0">
@@ -138,15 +141,31 @@
     </header>
 
     <section id="inicio" class="bg-[#140c0c] text-gula-cream border-b-4 border-gula-accent shadow-2xl">
-        <div class="hero-banner-wrap">
-            <img
-                src="imagenes/portada1.jpeg"
-                data-fallbacks="imagenes/portada1JPEG,Gemini_Generated_Image_288aa0b297f9d9d7.jpeg"
-                data-fallback-step="0"
-                alt="Dr. GULA — Sabor Real, Hamburguesas Artesanales"
-                class="hero-banner-img"
-                onerror="handleGulaHeroError(this)"
-            >
+        <div id="hero-carousel" class="hero-banner-wrap group">
+            <div id="hero-slides" class="flex transition-transform duration-500 ease-out">
+                <div class="w-full shrink-0 relative">
+                    <img src="imagenes/portada1.jpeg" data-fallbacks="imagenes/portada1JPEG,Gemini_Generated_Image_288aa0b297f9d9d7.jpeg" data-fallback-step="0" alt="Dr. GULA — Sabor Real, Hamburguesas Artesanales" class="hero-banner-img" onerror="handleGulaHeroError(this)">
+                </div>
+                <div class="w-full shrink-0 relative">
+                    <img src="imagenes/imagen1.png" data-fallbacks="imagenes/imagen.jpg" data-fallback-step="0" alt="Food Truck Gulero — Eventos desde 50 personas" class="hero-banner-img" onerror="handleGulaHeroError(this)">
+                </div>
+                <div class="w-full shrink-0 relative">
+                    <img src="imagenes/cumple.png" data-fallbacks="imagenes/cumple.jpg" data-fallback-step="0" alt="Promo Cumpleaños Dr. GULA — Burger de regalo desde 5 personas" class="hero-banner-img" onerror="handleGulaHeroError(this)">
+                </div>
+            </div>
+
+            <button type="button" onclick="prevHeroSlide()" aria-label="Slide anterior" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gula-dark/80 hover:bg-gula-accent text-gula-cream border border-gula-cream/30 flex items-center justify-center shadow-lg transition-colors">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" onclick="nextHeroSlide()" aria-label="Siguiente slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-gula-dark/80 hover:bg-gula-accent text-gula-cream border border-gula-cream/30 flex items-center justify-center shadow-lg transition-colors">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full border border-gula-cream/20" id="hero-dots">
+                <button type="button" onclick="goToHeroSlide(0)" aria-label="Portada" class="hero-dot w-2.5 h-2.5 rounded-full bg-yellow-300 transition-all"></button>
+                <button type="button" onclick="goToHeroSlide(1)" aria-label="Food Truck Gulero" class="hero-dot w-2.5 h-2.5 rounded-full bg-gula-cream/50 transition-all"></button>
+                <button type="button" onclick="goToHeroSlide(2)" aria-label="Promo Cumpleaños" class="hero-dot w-2.5 h-2.5 rounded-full bg-gula-cream/50 transition-all"></button>
+            </div>
         </div>
 
         <div class="bg-gula-charcoal/95 border-t border-gula-cream/15 pt-2 sm:pt-3">
@@ -156,7 +175,7 @@
                         <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-full" onerror="handleGulaLogoError(this)">
                     </div>
                     <div class="flex flex-1 sm:flex-initial items-center gap-2 sm:gap-3">
-                        <a href="#menu" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gula-cream hover:bg-white text-gula-dark font-display text-base sm:text-xl tracking-wider px-4 sm:px-6 py-2.5 rounded-2xl shadow-lg transition-colors whitespace-nowrap">
+                        <a href="menu.html" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gula-cream hover:bg-white text-gula-dark font-display text-base sm:text-xl tracking-wider px-4 sm:px-6 py-2.5 rounded-2xl shadow-lg transition-colors whitespace-nowrap">
                             <i class="fa-solid fa-burger"></i> VER MENÚ
                         </a>
                         <a href="#ubicacion" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-gula-accent hover:bg-red-600 text-white font-display text-base sm:text-xl tracking-wider px-4 sm:px-6 py-2.5 rounded-2xl shadow-lg border border-gula-cream/25 transition-colors whitespace-nowrap">
@@ -165,6 +184,12 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <button type="button" onclick="goToHeroSlide(1)" class="inline-flex items-center gap-2 bg-gula-medium hover:bg-gula-accent text-yellow-300 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-truck"></i> Food Truck
+                    </button>
+                    <button type="button" onclick="goToHeroSlide(2)" class="inline-flex items-center gap-2 bg-gula-medium hover:bg-gula-accent text-gula-cream px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
+                        <i class="fa-solid fa-cake-candles text-yellow-300"></i> Cumples
+                    </button>
                     <a href="https://www.instagram.com/drgula_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-gula-dark hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-wider border border-gula-cream/20 transition-colors whitespace-nowrap">
                         <i class="fa-brands fa-instagram text-base text-yellow-300"></i> @drgula_ar
                     </a>
@@ -187,8 +212,66 @@
 
     <section id="combos" class="bg-gula-charcoal text-gula-cream py-16 lg:py-24">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wide text-gula-cream mb-10">TRATAMIENTO COMPLETO</h2>
+            <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl uppercase tracking-wide text-gula-cream mb-10">PROMOS &amp; BALDE GULERO</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8" id="combos-grid"></div>
+        </div>
+    </section>
+
+    <section id="servicio" class="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gula-pattern text-gula-cream rounded-3xl shadow-2xl border-4 border-gula-accent overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10 lg:p-12">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border-2 border-gula-cream/30 bg-gula-dark shadow-xl">
+                        <img src="imagenes/imagen.png" alt="Food Truck Gulero — Servicio de eventos Dr. GULA" class="w-full h-auto object-cover block" onerror="this.src='https://placehold.co/700x900/6E0D14/FFF8E7?text=FOOD+TRUCK+GULERO'">
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="inline-flex items-center gap-2 bg-gula-cream text-gula-dark text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                        <i class="fa-solid fa-truck"></i> Servicio para eventos
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl text-yellow-300 uppercase tracking-wide leading-none">FOOD TRUCK GULERO</h2>
+                    <p class="text-gula-cream/95 text-base sm:text-lg leading-relaxed">
+                        Contamos con servicio de Food Truck: a partir de <strong>50 personas</strong> asistimos a tu evento.
+                        Mandanos la ubicación, qué tipo de evento es, cantidad de personas y tus preferencias; así podemos enviarte cotización. No dudes en preguntar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                        <a href="https://wa.me/5492612405621" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-emerald-500 text-white font-display text-lg tracking-wider px-6 py-3.5 rounded-2xl shadow-lg transition-colors">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> PEDIR COTIZACIÓN
+                        </a>
+                        <a href="https://www.instagram.com/drgula_ar/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gula-cream hover:bg-white text-gula-dark font-display text-lg tracking-wider px-6 py-3.5 rounded-2xl shadow-lg transition-colors">
+                            <i class="fa-brands fa-instagram text-xl"></i> CONSULTAR POR IG
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cumpleanos" class="py-12 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white rounded-3xl shadow-xl border-2 border-gula-dark/15 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 p-6 sm:p-10">
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl overflow-hidden border-2 border-gula-dark/20 bg-gula-dark shadow-md">
+                        <img src="imagenes/cumple.png" alt="Promo cumpleaños Dr. GULA — Burger de regalo a partir de 5 personas" class="w-full h-auto object-cover block" onerror="this.src='https://placehold.co/600x400/6E0D14/FFF8E7?text=CUMPLE+GULA'">
+                    </div>
+                </div>
+                <div class="lg:col-span-7 space-y-4">
+                    <span class="inline-flex items-center gap-2 bg-gula-dark text-yellow-300 text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full">
+                        <i class="fa-solid fa-cake-candles"></i> Promo Cumpleaños
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-5xl text-gula-dark uppercase tracking-wide leading-tight">
+                        ¿Cumplís años? ¡Te regalamos tu hamburguesa!
+                    </h2>
+                    <p class="text-gula-charcoal/85 text-base sm:text-lg leading-relaxed">
+                        A partir de <strong>5 personas</strong>, le regalamos la burger al cumpleañero. Consultanos por tu evento.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                        <a href="https://wa.me/5492612405621" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gula-accent hover:bg-red-600 text-white font-display text-lg tracking-wider px-6 py-3 rounded-2xl shadow-md transition-colors">
+                            <i class="fa-brands fa-whatsapp text-xl"></i> CONSULTAR POR TU CUMPLE
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -201,14 +284,14 @@
                         <img src="imagenes/logo.png" data-fallbacks="imagenes/logo.jpg,logo.webp" data-fallback-step="0" alt="Logo Dr. GULA" class="gula-logo-img rounded-2xl" onerror="handleGulaLogoError(this)">
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl text-gula-dark uppercase mb-2">Rodeo del Medio</h3>
-                    <p class="text-gula-charcoal/85 font-semibold mb-2">Rufino Ortega 30 (Maipú)</p>
-                    <p class="text-sm text-gray-600 font-bold mb-6">261 240-5621</p>
+                    <p class="text-gula-charcoal/85 font-semibold mb-2">Rufino Ortega y Ruta 50 (Maipú)</p>
+                    <p class="text-sm text-gray-600 font-bold mb-6">2612 40-5621</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <a href="https://tr.ee/cakyyZEnjO" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-gula-dark hover:bg-gula-medium text-gula-cream font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-colors">
                         <i class="fa-solid fa-location-dot text-base text-yellow-300"></i> Ubicación
                     </a>
-                    <a href="https://tr.ee/8dK9mI4eJz" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
+                    <a href="https://wa.me/5492612405621" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
                         <i class="fa-brands fa-whatsapp text-lg"></i> Contacto
                     </a>
                 </div>
@@ -220,13 +303,13 @@
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl text-gula-dark uppercase mb-2">San Roque</h3>
                     <p class="text-gula-charcoal/85 font-semibold mb-2">Marcos Flores y 5 de Abril (Maipú)</p>
-                    <p class="text-sm text-gray-600 font-bold mb-6">261 384-6912</p>
+                    <p class="text-sm text-gray-600 font-bold mb-6">2613 84-6912</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <a href="https://tr.ee/5_HVmVl0xo" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-gula-dark hover:bg-gula-medium text-gula-cream font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl transition-colors">
                         <i class="fa-solid fa-location-dot text-base text-yellow-300"></i> Ubicación
                     </a>
-                    <a href="https://tr.ee/nUxE3LDcKq" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
+                    <a href="https://wa.me/5492613846912" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
                         <i class="fa-brands fa-whatsapp text-lg"></i> Contacto
                     </a>
                 </div>
@@ -238,14 +321,14 @@
                     </div>
                     <h3 class="font-display text-2xl sm:text-3xl text-yellow-300 uppercase mb-2">San Martín</h3>
                     <p class="text-gula-cream/95 font-semibold mb-2">Pueyrredón y Rivadavia</p>
-                    <p class="text-sm text-gula-cream/85 mb-6">Consultar en el Instagram oficial de Dr. Gula (@drgula_ar)</p>
+                    <p class="text-sm text-gula-cream/85 font-bold mb-6">2613 82-8329</p>
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2.5">
                     <a href="https://tr.ee/6u8KndEtrD" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-gula-cream text-gula-dark font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
                         <i class="fa-solid fa-location-dot text-lg"></i> Ubicación
                     </a>
-                    <a href="https://tr.ee/5z_gdfcwDX" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-gula-charcoal text-yellow-300 border border-gula-cream/25 font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
-                        <i class="fa-solid fa-address-book text-lg"></i> Contacto
+                    <a href="https://wa.me/5492613828329" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-[#25D366] text-white font-bold uppercase text-xs sm:text-sm py-3.5 px-4 rounded-xl">
+                        <i class="fa-brands fa-whatsapp text-lg"></i> Contacto
                     </a>
                 </div>
             </article>
@@ -274,11 +357,14 @@
                         </a>
                     </div>
                     <div class="text-xs text-gula-cream/70 text-center md:text-right">
-                        <p>© 2026 Dr. GULA Hamburguesería. Todos los derechos reservados.</p>
+                        <p>© 2027 Dr. GULA Hamburguesería. Todos los derechos reservados.</p>
                     </div>
                 </div>
             </div>
-            <div class="border-t border-gula-cream/15 mt-8 pt-5 flex justify-center md:justify-end">
+            <div class="border-t border-gula-cream/15 mt-8 pt-5 flex justify-center md:justify-end gap-3">
+                <a href="menu.html" class="inline-flex items-center gap-2 bg-gula-cream/10 hover:bg-gula-cream text-gula-cream hover:text-gula-dark px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-gula-cream/25 transition-colors">
+                    <i class="fa-solid fa-utensils"></i> Menú Digital
+                </a>
                 <a href="admin.html" class="inline-flex items-center gap-2 bg-gula-cream/10 hover:bg-gula-cream text-yellow-300 hover:text-gula-dark px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider border border-gula-cream/25 transition-colors">
                     <i class="fa-solid fa-sliders"></i> Admin
                 </a>
@@ -295,59 +381,133 @@
         <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
         <div class="bg-white border-t p-5 space-y-3">
             <select id="branch-select" onchange="updateBranchUI()" class="w-full px-3 py-2.5 rounded-xl border text-sm font-semibold">
-                <option value="rodeo">Rodeo del Medio (Maipú) — Rufino Ortega 30</option>
+                <option value="rodeo">Rodeo del Medio (Maipú) — Rufino Ortega y Ruta 50</option>
                 <option value="san-roque">San Roque (Maipú) — Marcos Flores y 5 de Abril</option>
                 <option value="san-martin">San Martín — Pueyrredón y Rivadavia</option>
             </select>
+
+            <div class="grid grid-cols-2 gap-2" role="group" aria-label="Tipo de entrega">
+                <button type="button" id="delivery-pickup-btn" onclick="setDeliveryType('pickup')" class="py-2 px-3 rounded-xl text-xs font-extrabold uppercase border-2 bg-gula-dark text-gula-cream border-gula-dark transition-colors">
+                    Retiro en el local
+                </button>
+                <button type="button" id="delivery-home-btn" onclick="setDeliveryType('delivery')" class="py-2 px-3 rounded-xl text-xs font-extrabold uppercase border-2 bg-white text-gula-charcoal border-gula-dark/20 transition-colors">
+                    Envío a domicilio
+                </button>
+            </div>
+
             <input type="text" id="customer-name" placeholder="Tu nombre" class="w-full px-3 py-2 rounded-xl border text-sm">
-            <input type="text" id="customer-address" placeholder="Dirección de entrega" class="w-full px-3 py-2 rounded-xl border text-sm">
+            <div id="address-wrap" class="hidden">
+                <input type="text" id="customer-address" placeholder="Dirección de entrega (calle, altura, piso/depto)" class="w-full px-3 py-2 rounded-xl border text-sm">
+            </div>
+            <p id="delivery-error" class="hidden text-xs font-semibold text-red-600">Ingresá tu dirección para el envío a domicilio.</p>
+
             <div class="flex justify-between font-extrabold text-gula-dark"><span>TOTAL</span><span id="cart-total">$0</span></div>
             <button type="button" id="cart-submit-btn" onclick="sendOrder()" class="w-full bg-[#25D366] text-white font-display text-xl py-3 rounded-2xl">CONFIRMAR POR WHATSAPP</button>
         </div>
     </aside>
 
+    <script src="sucursales.js"></script>
     <script>
         const STORAGE_KEY = "drgula_menu_v1";
-        const categories = ["Todas", "Clásicas", "Dobles", "Especiales del Doc", "Papas", "Bebidas"];
-        const BRANCHES = {
-            "rodeo": { name: "Rodeo del Medio (Maipú)", address: "Rufino Ortega 30", contactUrl: "https://tr.ee/8dK9mI4eJz", locationUrl: "https://tr.ee/cakyyZEnjO" },
-            "san-roque": { name: "San Roque (Maipú)", address: "Marcos Flores y 5 de Abril", contactUrl: "https://tr.ee/nUxE3LDcKq", locationUrl: "https://tr.ee/5_HVmVl0xo" },
-            "san-martin": { name: "San Martín", address: "Pueyrredón y Rivadavia", contactUrl: "https://tr.ee/5z_gdfcwDX", locationUrl: "https://tr.ee/6u8KndEtrD", instagram: "https://www.instagram.com/drgula_ar/", tiktok: "https://www.tiktok.com/@drgula_ar" }
-        };
-        const defaultMenuItems = [
-            { id: 1, name: "Doble Infusión", category: "Dobles", price: 11500, badge: "Más Pedida", available: true, desc: "Doble medallón smash, cuádruple cheddar y salsa secreta.", img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80" },
-            { id: 2, name: "Receta del Diablo", category: "Especiales del Doc", price: 12900, badge: "Bomba", available: true, desc: "Doble carne smash, bacon crocante y cheddar picante.", img: "https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=600&q=80" },
-            { id: 3, name: "Dosis Simple", category: "Clásicas", price: 8900, badge: "Clásica", available: true, desc: "Medallón smash, doble cheddar, ketchup y mostaza.", img: "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" }
-        ];
+        const DELETED_KEY = "drgula_menu_deleted_v1";
+        const categories = ["Todas", "Clásicas", "Dobles", "Especiales del Doc", "Papas", "Adiciones", "Bebidas"];
+        const BRANCHES = window.DR_GULA_BRANCHES || {};
         const combosItems = [
-            { id: 101, name: "Combo Reanimación", price: 15900, discount: "Ahorrás $2.900", desc: "Doble Infusión + Papas + Gaseosa.", img: "https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=700&q=80" }
+            { id: "combo-balde-2", name: "Balde Gulero x2", desc: "2 hamburguesas + papas fritas para compartir.", price: 31000 },
+            { id: "combo-doc", name: "Combo del Doc", desc: "Hamburguesa especial + papas + bebida fría.", price: 21500 },
+            { id: "combo-mesa-4", name: "Mesa Gulera x4", desc: "4 hamburguesas + 2 porciones de papas.", price: 59000 }
         ];
-        let menuItems = [], activeCategory = "Todas", cart = [];
+
+        let menuItems = [], activeCategory = "Todas", cart = [], deliveryType = "pickup";
+        const selectedVariant = {};
         const formatARS = (n) => "$" + Number(n || 0).toLocaleString("es-AR");
 
+        let heroIndex = 0;
+        let heroTimer = null;
+        const HERO_TOTAL = 3;
+
+        function updateHeroCarousel() {
+            const track = document.getElementById("hero-slides");
+            if (track) track.style.transform = `translateX(-${heroIndex * 100}%)`;
+            const dots = document.querySelectorAll("#hero-dots .hero-dot");
+            dots.forEach((dot, idx) => {
+                dot.classList.toggle("bg-yellow-300", idx === heroIndex);
+                dot.classList.toggle("bg-gula-cream/50", idx !== heroIndex);
+            });
+        }
+        function goToHeroSlide(index) {
+            heroIndex = ((index % HERO_TOTAL) + HERO_TOTAL) % HERO_TOTAL;
+            updateHeroCarousel();
+            restartHeroAutoplay();
+        }
+        function nextHeroSlide() { goToHeroSlide(heroIndex + 1); }
+        function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
+        function restartHeroAutoplay() {
+            if (heroTimer) clearInterval(heroTimer);
+            heroTimer = setInterval(() => {
+                heroIndex = (heroIndex + 1) % HERO_TOTAL;
+                updateHeroCarousel();
+            }, 5500);
+        }
+
+        function normalizeItem(item) {
+            const baseImg = item.img ?? item.image ?? "imagenes/logo.png";
+            const variants = Array.isArray(item.variants)
+                ? item.variants.map(v => ({ ...v, img: v.img ?? v.image ?? baseImg }))
+                : undefined;
+            return {
+                ...item,
+                desc: item.desc ?? item.description ?? "",
+                img: baseImg,
+                badge: item.badge || (item.available === false ? "Agotado" : "Disponible"),
+                variants
+            };
+        }
+
+        function getActiveVariant(item) {
+            if (!Array.isArray(item.variants) || !item.variants.length) return null;
+            const chosen = selectedVariant[String(item.id)];
+            return item.variants.find(v => v.label === chosen) || item.variants[0];
+        }
+
+        function selectVariant(itemId, label) {
+            selectedVariant[String(itemId)] = label;
+            renderMenu();
+        }
+
         async function loadMenuData() {
-            let base = defaultMenuItems.map(i => ({ ...i }));
+            let base = [];
             try {
                 const res = await fetch("./menu.json", { cache: "no-store" });
                 if (res.ok) {
                     const data = await res.json();
                     const list = Array.isArray(data) ? data : data.items;
-                    if (Array.isArray(list) && list.length) base = list;
+                    if (Array.isArray(list)) base = list.map(normalizeItem);
                 }
             } catch (_) {}
+
+            let deletedIds = [];
+            try {
+                const rawDel = localStorage.getItem(DELETED_KEY);
+                if (rawDel) deletedIds = JSON.parse(rawDel).map(String);
+            } catch (_) {}
+
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const local = JSON.parse(raw);
                     if (Array.isArray(local) && local.length) {
                         const map = new Map(base.map(i => [String(i.id), i]));
-                        local.forEach(i => map.set(String(i.id), { ...map.get(String(i.id)), ...i }));
+                        local.forEach(rawItem => {
+                            const item = normalizeItem(rawItem);
+                            map.set(String(item.id), { ...map.get(String(item.id)), ...item });
+                        });
                         base = Array.from(map.values());
                     }
                 }
             } catch (_) {}
-            menuItems = base;
-            document.getElementById("menu-source-note").textContent = "Menú actualizado en vivo.";
+
+            menuItems = base.filter(i => !deletedIds.includes(String(i.id)));
         }
 
         function renderTabs() {
@@ -355,32 +515,56 @@
                 <button type="button" onclick="setCategory('${cat}')" class="whitespace-nowrap px-5 py-2.5 rounded-full text-sm font-bold uppercase border-2 ${cat === activeCategory ? 'bg-gula-dark text-gula-cream border-gula-dark' : 'bg-white text-gula-charcoal border-gula-dark/15'}">${cat}</button>
             `).join("");
         }
-        function setCategory(cat) { activeCategory = cat; renderTabs(); renderMenu(); }
+
+        function setCategory(cat) {
+            activeCategory = cat;
+            renderTabs();
+            renderMenu();
+        }
 
         function renderMenu() {
             const list = activeCategory === "Todas" ? menuItems : menuItems.filter(i => i.category === activeCategory);
-            document.getElementById("menu-grid").innerHTML = list.map(item => `
-                <article class="bg-white rounded-3xl overflow-hidden shadow-md border border-gula-dark/10 flex flex-col">
-                    <div class="relative h-52 bg-gula-dark">
-                        <img src="${item.img || ''}" alt="${item.name}" class="w-full h-full object-cover ${item.available === false ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/600x400/6E0D14/FFF8E7?text=Dr.GULA'">
-                        <span class="absolute top-3 left-3 ${item.available === false ? 'bg-gula-charcoal' : 'bg-emerald-600'} text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">${item.available === false ? 'Agotado' : (item.badge || 'Disponible')}</span>
-                        <span class="absolute bottom-3 right-3 bg-gula-dark text-gula-cream font-display text-xl px-3 py-1 rounded-xl">${formatARS(item.price)}</span>
-                    </div>
-                    <div class="p-5 flex-1 flex flex-col">
-                        <h3 class="font-display text-2xl uppercase">${item.name}</h3>
-                        <p class="text-sm text-gray-600 my-2 flex-1">${item.desc || ''}</p>
-                        <button type="button" ${item.available === false ? 'disabled' : ''} onclick="addToCart('${item.id}','menu')" class="w-full ${item.available === false ? 'bg-gray-300 text-gray-600' : 'bg-gula-dark hover:bg-gula-accent text-gula-cream'} font-bold uppercase text-sm py-3 rounded-xl">
-                            ${item.available === false ? 'Agotado' : 'Agregar al pedido'}
-                        </button>
-                    </div>
-                </article>
-            `).join("");
+            const grid = document.getElementById("menu-grid");
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl border border-gula-dark/10 p-10 text-center text-gray-600">No hay productos cargados todavía. Podés cargarlos desde <a href="admin.html" class="underline font-bold text-gula-dark">Admin</a>.</div>`;
+                return;
+            }
+            grid.innerHTML = list.map(item => {
+                const variant = getActiveVariant(item);
+                const price = variant ? Number(variant.price) : Number(item.price || 0);
+                const img = (variant && variant.img) || item.img || "imagenes/logo.png";
+                const variantsHtml = Array.isArray(item.variants) && item.variants.length
+                    ? `<div class="flex flex-wrap gap-1.5 mt-2">
+                        ${item.variants.map(v => {
+                            const active = variant && variant.label === v.label;
+                            return `<button type="button" onclick="selectVariant('${item.id}','${v.label}')" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${active ? 'bg-gula-dark text-gula-cream border-gula-dark' : 'bg-gula-cream text-gula-charcoal border-gula-dark/20'}">${v.label}</button>`;
+                        }).join("")}
+                       </div>`
+                    : "";
+                return `
+                    <article class="bg-white rounded-3xl overflow-hidden shadow-md border border-gula-dark/10 flex flex-col">
+                        <div class="relative h-48 bg-gula-dark">
+                            <img src="${img}" alt="${item.name}" class="w-full h-full object-cover ${item.available === false ? 'grayscale' : ''}" onerror="this.src='https://placehold.co/600x400/6E0D14/FFF8E7?text=Dr.GULA'">
+                            <span class="absolute top-3 left-3 ${item.available === false ? 'bg-gula-charcoal' : 'bg-emerald-600'} text-white text-xs font-extrabold uppercase px-3 py-1 rounded-full">${item.available === false ? 'Agotado' : (item.badge || 'Disponible')}</span>
+                            <span class="absolute bottom-3 right-3 bg-gula-dark text-gula-cream font-display text-lg px-2.5 py-1 rounded-xl">${formatARS(price)}</span>
+                        </div>
+                        <div class="p-5 flex-1 flex flex-col">
+                            <h3 class="font-display text-2xl uppercase leading-tight text-gula-dark">${item.name}</h3>
+                            <p class="text-sm text-gray-600 my-2 flex-1">${item.desc || ''}</p>
+                            ${variantsHtml}
+                            <button type="button" ${item.available === false ? 'disabled' : ''} onclick="addToCart('${item.id}','menu')" class="mt-4 w-full ${item.available === false ? 'bg-gray-300 text-gray-600' : 'bg-gula-dark hover:bg-gula-accent text-gula-cream'} font-bold uppercase text-xs py-3 rounded-xl transition-colors">
+                                ${item.available === false ? 'Agotado' : 'Agregar al pedido'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join("");
         }
 
         function renderCombos() {
             document.getElementById("combos-grid").innerHTML = combosItems.map(c => `
-                <article class="bg-gula-dark border border-gula-accent/50 rounded-3xl overflow-hidden p-5 flex flex-col">
-                    <h3 class="font-display text-2xl text-yellow-300 uppercase">${c.name}</h3>
+                <article class="bg-gula-dark border border-gula-accent/50 rounded-3xl p-6 flex flex-col">
+                    <h3 class="font-display text-2xl text-yellow-300 uppercase leading-tight">${c.name}</h3>
                     <p class="text-sm text-gula-cream/85 my-2 flex-1">${c.desc}</p>
                     <div class="flex items-center justify-between pt-3 border-t border-gula-cream/15">
                         <span class="font-display text-2xl">${formatARS(c.price)}</span>
@@ -394,9 +578,13 @@
             const src = type === "combo" ? combosItems : menuItems;
             const p = src.find(x => String(x.id) === String(id));
             if (!p || (type !== "combo" && p.available === false)) return;
-            const key = `${type}-${p.id}`;
+            const variant = type === "menu" ? getActiveVariant(p) : null;
+            const name = variant ? `${p.name} (${variant.label})` : p.name;
+            const price = variant ? Number(variant.price) : Number(p.price || 0);
+            const key = `${type}-${p.id}-${variant ? variant.label : "base"}`;
             const ex = cart.find(i => i.key === key);
-            if (ex) ex.qty += 1; else cart.push({ key, name: p.name, price: Number(p.price) || 0, qty: 1 });
+            if (ex) ex.qty += 1;
+            else cart.push({ key, name, price, qty: 1 });
             updateCartUI();
             const drawer = document.getElementById("cart-drawer");
             if (drawer.classList.contains("translate-x-full")) toggleCart();
@@ -438,35 +626,102 @@
             document.getElementById("cart-overlay").classList.toggle("hidden");
         }
 
+        function setDeliveryType(type) {
+            deliveryType = type === "delivery" ? "delivery" : "pickup";
+            const pickupBtn = document.getElementById("delivery-pickup-btn");
+            const homeBtn = document.getElementById("delivery-home-btn");
+            const addrWrap = document.getElementById("address-wrap");
+            const errEl = document.getElementById("delivery-error");
+
+            const activeCls = "py-2 px-3 rounded-xl text-xs font-extrabold uppercase border-2 bg-gula-dark text-gula-cream border-gula-dark transition-colors";
+            const inactiveCls = "py-2 px-3 rounded-xl text-xs font-extrabold uppercase border-2 bg-white text-gula-charcoal border-gula-dark/20 transition-colors";
+
+            if (pickupBtn) pickupBtn.className = deliveryType === "pickup" ? activeCls : inactiveCls;
+            if (homeBtn) homeBtn.className = deliveryType === "delivery" ? activeCls : inactiveCls;
+            if (addrWrap) addrWrap.classList.toggle("hidden", deliveryType !== "delivery");
+            if (errEl) errEl.classList.add("hidden");
+        }
+
+        function getFormattedDateTimeAR() {
+            const now = new Date();
+            const fecha = new Intl.DateTimeFormat("es-AR", {
+                timeZone: "America/Argentina/Mendoza",
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            }).format(now);
+            const hora = new Intl.DateTimeFormat("es-AR", {
+                timeZone: "America/Argentina/Mendoza",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: false
+            }).format(now);
+            return `${fecha} ${hora} hs`;
+        }
+
         function updateBranchUI() {
-            const k = document.getElementById("branch-select").value;
+            const k = document.getElementById("branch-select")?.value;
+            const b = BRANCHES?.[k];
             const btn = document.getElementById("cart-submit-btn");
-            btn.textContent = k === "san-martin" ? "CONTACTAR SAN MARTÍN" : "CONFIRMAR POR WHATSAPP";
+            if (!b || !btn) return;
+            btn.textContent = String(b.whatsapp || "").replace(/\D/g, "")
+                ? `PEDIR POR WHATSAPP · ${b.name.split(" (")[0].toUpperCase()}`
+                : `CONTACTAR · ${b.name.toUpperCase()}`;
         }
 
         function sendOrder() {
-            const k = document.getElementById("branch-select").value;
-            const b = BRANCHES[k];
+            const k = document.getElementById("branch-select")?.value;
+            const b = BRANCHES?.[k];
+            if (!b) return;
             if (!cart.length) {
                 const drawer = document.getElementById("cart-drawer");
-                if (drawer.classList.contains("translate-x-full")) toggleCart();
+                if (drawer && drawer.classList.contains("translate-x-full")) toggleCart();
                 return;
             }
-            const name = document.getElementById("customer-name").value.trim() || "Cliente";
-            const addr = document.getElementById("customer-address").value.trim();
+            const name = document.getElementById("customer-name")?.value.trim() || "Cliente";
+            const addr = document.getElementById("customer-address")?.value.trim() || "";
+            const errEl = document.getElementById("delivery-error");
+
+            if (deliveryType === "delivery" && !addr) {
+                if (errEl) errEl.classList.remove("hidden");
+                document.getElementById("customer-address")?.focus();
+                return;
+            }
+            if (errEl) errEl.classList.add("hidden");
+
+            const entregaTexto = deliveryType === "delivery"
+                ? `Envío a domicilio: ${addr}`
+                : `Retiro en el local (${b.address})`;
+            const fechaHora = getFormattedDateTimeAR();
             const total = cart.reduce((a, i) => a + i.price * i.qty, 0);
-            const msg = `Hola *Dr. GULA* (${b.name})! Pedido de ${name} (${addr || "Retiro"}):\n` +
+            const msg =
+                `Hola *Dr. GULA* (${b.name})! Pedido de ${name} (${entregaTexto}):\n` +
+                `Fecha y hora: ${fechaHora}\n` +
                 cart.map(i => `- ${i.qty}x ${i.name} (${formatARS(i.price * i.qty)})`).join("\n") +
                 `\n*TOTAL: ${formatARS(total)}*`;
+
             if (navigator.clipboard?.writeText) navigator.clipboard.writeText(msg).catch(() => {});
-            window.open(b.contactUrl, "_blank", "noopener,noreferrer");
+            const waUrl = window.getBranchWhatsappUrl?.(k, msg);
+            if (!waUrl) {
+                alert(`La sucursal ${b.name} todavía no tiene número de WhatsApp configurado. Copiamos el pedido al portapapeles.`);
+                if (b.contactUrl) {
+                    const win = window.open(b.contactUrl, "_blank", "noopener,noreferrer");
+                    if (!win) window.location.href = b.contactUrl;
+                }
+                return;
+            }
+            const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+            if (!win) window.location.href = waUrl;
         }
 
         window.addEventListener("DOMContentLoaded", async () => {
+            updateHeroCarousel();
+            restartHeroAutoplay();
             await loadMenuData();
             renderTabs();
             renderMenu();
             renderCombos();
+            setDeliveryType("pickup");
             updateCartUI();
             updateBranchUI();
         });
